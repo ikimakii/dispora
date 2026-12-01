@@ -365,9 +365,14 @@
                             <tbody>
                                 @foreach($youth->participations as $part)
                                     <tr>
-                                        <td style="font-weight: 600;">{{ $part->activity?->name ?? 'Kegiatan Kepemudaan' }}</td>
-                                        <td>{{ $part->activity?->start_date?->format('d M Y') ?? '—' }}</td>
-                                        <td><span class="badge badge-info">{{ $part->status ?? 'Hadir' }}</span></td>
+                                        <td style="font-weight: 600;">
+                                            {{ $part->activity_display_name }}
+                                            @if(!$part->activity_id)
+                                                <span class="badge badge-warning" style="font-size: 0.65rem; margin-left: 4px;">Manual</span>
+                                            @endif
+                                        </td>
+                                        <td>{{ $part->activity?->start_date?->format('d M Y') ?? ($part->activity_year ? 'Tahun ' . $part->activity_year : '—') }}</td>
+                                        <td><span class="badge badge-info">{{ $part->participation_status_label }}</span></td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -2,7 +2,7 @@
 
 @section('step-content')
 <div class="card-header">
-    <h2 class="text-h3">Langkah 4: Prestasi, Organisasi & Kegiatan</h2>
+    <h2 class="text-h3">Langkah 4: Prestasi</h2>
 </div>
 <div class="card-body">
 
@@ -11,34 +11,37 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
-        <p class="text-body-sm">
-            Langkah ini bersifat opsional. Anda dapat menambahkan prestasi yang pernah diraih, serta melihat riwayat organisasi dan kegiatan. Prestasi pemuda terverifikasi akan ditampilkan di Dashboard Dispora sebagai potensi pemuda daerah.
+        <p class="text-body-sm" style="margin:0;">
+            Langkah ini khusus untuk mencatat <strong>prestasi, kejuaraan, inovasi, atau penghargaan</strong> yang pernah Anda raih (opsional). Anda dapat menambahkan lebih dari satu prestasi. Prestasi terverifikasi akan ditampilkan sebagai potensi pemuda daerah pada Dashboard Dispora.
         </p>
     </div>
 
     {{-- ─ Prestasi Pemuda (FR-03, BR-05, BR-12) ────────────────── --}}
-    <section aria-labelledby="judul-prestasi" style="margin-bottom: var(--space-6);">
+    <section aria-labelledby="judul-prestasi">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3);flex-wrap:wrap;gap:var(--space-2);">
             <div>
-                <h3 id="judul-prestasi" class="text-h3">Prestasi & Penghargaan</h3>
-                <p class="text-body-sm" style="color:var(--color-ink-muted);">
+                <h3 id="judul-prestasi" class="text-h3">Prestasi &amp; Penghargaan</h3>
+                <p class="text-body-sm" style="color:var(--color-ink-muted);margin:0;">
                     Catat pencapaian kejuaraan, inovasi, atau penghargaan kepemudaan yang pernah Anda raih.
                 </p>
             </div>
+            @if(isset($achievements) && $achievements->count() > 0)
+                <span class="badge badge-primary">{{ $achievements->count() }} Prestasi Tercatat</span>
+            @endif
         </div>
 
         @if(session('achievement_success'))
-            <div style="background:var(--color-success-bg);color:var(--color-success-fg);padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);margin-bottom:var(--space-4);font-size:0.875rem;">
+            <div role="status" style="background:var(--color-success-bg);color:var(--color-success-fg);padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);margin-bottom:var(--space-4);font-size:0.875rem;">
                 {{ session('achievement_success') }}
             </div>
         @endif
 
         {{-- Form Tambah Prestasi --}}
-        <div style="background:var(--color-surface-muted);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-4);margin-bottom:var(--space-4);">
-            <h4 style="font-size:0.95rem;font-weight:600;margin-bottom:var(--space-3);color:var(--color-ink);">+ Tambah Prestasi Baru</h4>
+        <div style="background:var(--color-surface-muted);border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-4);margin-bottom:var(--space-5);">
+            <h4 style="font-size:0.95rem;font-weight:600;margin:0 0 var(--space-3) 0;color:var(--color-ink);">+ Tambah Prestasi Baru</h4>
             <form action="{{ route('youth.achievement.store') }}" method="POST">
                 @csrf
-                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:var(--space-3);margin-bottom:var(--space-3);">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap:var(--space-3);margin-bottom:var(--space-3);">
                     <div>
                         <label for="achievement_title" class="form-label" style="font-size:0.8125rem;">Nama / Judul Prestasi <span style="color:#e53e3e">*</span></label>
                         <input type="text" id="achievement_title" name="title" class="form-control form-control-sm" placeholder="Contoh: Juara 1 Lomba Inovasi Pemuda" required value="{{ old('title') }}">
@@ -74,9 +77,9 @@
 
         {{-- Daftar Prestasi yang Sudah Dicatat --}}
         @if(isset($achievements) && $achievements->count() > 0)
-            <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-4);">
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);">
                 @foreach($achievements as $ach)
-                    <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:var(--space-3) var(--space-4);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-sm);gap:var(--space-3);">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:var(--space-3) var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);gap:var(--space-3);">
                         <div>
                             <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                                 <span style="font-weight:600;color:var(--color-ink);">{{ $ach->title }}</span>
@@ -96,7 +99,7 @@
                 @endforeach
             </div>
         @else
-            <div class="empty-state" style="padding:var(--space-6) var(--space-4);border:1px dashed var(--color-border);border-radius:var(--radius-sm);margin-bottom:var(--space-4);text-align:center;">
+            <div class="empty-state" style="padding:var(--space-6) var(--space-4);border:1px dashed var(--color-border);border-radius:var(--radius-sm);text-align:center;">
                 <div class="empty-state__icon" style="margin:0 auto var(--space-2);">
                     <x-icon name="trophy" size="22" />
                 </div>
@@ -106,93 +109,13 @@
         @endif
     </section>
 
-    <hr class="divider">
-
-    {{-- ─ Keanggotaan Organisasi ────────────────────────────────── --}}
-    <section aria-labelledby="judul-organisasi">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);">
-            <h3 id="judul-organisasi" class="text-h3">Riwayat Organisasi</h3>
-        </div>
-
-        @if($memberships->count() > 0)
-            <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-4);">
-                @foreach($memberships as $m)
-                    <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:var(--space-4);background:var(--color-surface-muted);border-radius:var(--radius-sm);gap:var(--space-3);">
-                        <div>
-                            <p style="font-weight:600;color:var(--color-ink);">
-                                {{ $m->organization?->name ?? $m->proposed_org_name ?? '—' }}
-                                @if(!$m->organization_id)
-                                    <span class="badge badge-warning" style="margin-left:.5rem;font-size:.75rem;">Usulan, belum terverifikasi</span>
-                                @endif
-                            </p>
-                            <p class="text-body-sm" style="color:var(--color-ink-muted);">
-                                {{ $m->position ?? 'Anggota' }} ·
-                                {{ $m->start_year }}{{ $m->end_year ? '–' . $m->end_year : '–sekarang' }}
-                            </p>
-                        </div>
-                        <span class="badge {{ $m->current_flag ? 'badge-success' : 'badge-neutral' }}">
-                            {{ $m->current_flag ? 'Aktif' : 'Selesai' }}
-                        </span>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="empty-state" style="padding:var(--space-6) var(--space-4);border:1px dashed var(--color-border);border-radius:var(--radius-sm);margin-bottom:var(--space-4);">
-                <div class="empty-state__icon" style="margin:0 auto var(--space-2);">
-                    <x-icon name="landmark" size="22" />
-                </div>
-                <p class="empty-state__title">Belum ada riwayat organisasi</p>
-                <p class="text-body-sm" style="color:var(--color-ink-muted);">Tambahkan organisasi kepemudaan yang pernah atau sedang Anda ikuti.</p>
-            </div>
-        @endif
-
-        <p class="text-body-sm" style="color:var(--color-ink-muted);">
-            Pengelolaan detail riwayat organisasi tersedia setelah profil disetujui.
-        </p>
-    </section>
-
-    <hr class="divider">
-
-    {{-- ─ Keikutsertaan Kegiatan ───────────────────────────────── --}}
-    <section aria-labelledby="judul-kegiatan">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);">
-            <h3 id="judul-kegiatan" class="text-h3">Keikutsertaan Kegiatan</h3>
-        </div>
-
-        @if($participations->count() > 0)
-            <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-bottom:var(--space-4);">
-                @foreach($participations as $p)
-                    <div style="padding:var(--space-4);background:var(--color-surface-muted);border-radius:var(--radius-sm);">
-                        <p style="font-weight:600;color:var(--color-ink);">{{ $p->activity?->name ?? '—' }}</p>
-                        <p class="text-body-sm" style="color:var(--color-ink-muted);">
-                            {{ $p->activity?->activity_date?->translatedFormat('j M Y') ?? '—' }}
-                            @if($p->activity?->location) · {{ $p->activity->location }} @endif
-                        </p>
-                    </div>
-                @endforeach
-            </div>
-        @else
-            <div class="empty-state" style="padding:var(--space-6) var(--space-4);border:1px dashed var(--color-border);border-radius:var(--radius-sm);margin-bottom:var(--space-4);">
-                <div class="empty-state__icon" style="margin:0 auto var(--space-2);">
-                    <x-icon name="calendar" size="22" />
-                </div>
-                <p class="empty-state__title">Belum ada riwayat kegiatan</p>
-                <p class="text-body-sm" style="color:var(--color-ink-muted);">Tambahkan pelatihan atau kegiatan kepemudaan yang pernah Anda ikuti.</p>
-            </div>
-        @endif
-
-        <p class="text-body-sm" style="color:var(--color-ink-muted);">
-            Pengelolaan detail kegiatan tersedia setelah profil disetujui.
-        </p>
-    </section>
-
 </div>
 <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;">
     <a href="{{ route('youth.profile.step', ['step' => 3]) }}" class="btn btn-secondary">
         ← Kembali
     </a>
     <a href="{{ route('youth.profile.step', ['step' => 5]) }}" class="btn btn-primary">
-        Lanjut ke Review →
+        Lanjut ke Organisasi &amp; Kegiatan →
     </a>
 </div>
 @endsection

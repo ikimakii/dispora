@@ -718,3 +718,21 @@ Menambahkan filter dinamis **Kelurahan / Desa** (otomatis menyesuaikan Kecamatan
 - **Perintah Artisan Sinkronisasi**: [SyncWilayahMuaraEnimCommand.php](file:///c:/codingan/dispora/kepemudaan/app/Console/Commands/SyncWilayahMuaraEnimCommand.php) — `php artisan wilayah:sync` (mendukung opsi `--offline` dan `--no-snapshot`).
 - **Snapshot Lokal & Seeder**: Snapshot resmi tersimpan di [muara_enim_wilayah_id.json](file:///c:/codingan/dispora/kepemudaan/database/data/muara_enim_wilayah_id.json) dan digunakan oleh [RegionSeeder.php](file:///c:/codingan/dispora/kepemudaan/database/seeders/RegionSeeder.php) sehingga seluruh 22 Kecamatan & 256 Desa/Kelurahan selalu tersedia secara instan & offline-safe. [UserSeeder.php](file:///c:/codingan/dispora/kepemudaan/database/seeders/UserSeeder.php) dan [DemoDataSeeder.php](file:///c:/codingan/dispora/kepemudaan/database/seeders/DemoDataSeeder.php) juga telah diselaraskan ke kode Kemendagri resmi (`16.03.02` Muara Enim, `16.03.07` Lawang Kidul, dst.).
 - **API Lokal**: [Api/RegionController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/Api/RegionController.php) kini menyediakan `GET /api/v1/districts`, `GET /api/villages?district_id=...`, dan `GET /api/v1/districts/{district}/villages` lengkap dengan kode Kemendagri resmi.
+
+---
+
+## 22. Pemisahan Alur Formulir Profil Pemuda Menjadi 6 Langkah (Langkah 4 Prestasi & Langkah 5 Organisasi/Kegiatan)
+
+- **Struktur Wizard 6 Langkah** ([youth/wizard/layout.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/wizard/layout.blade.php)):
+  1. **Langkah 1**: Identitas
+  2. **Langkah 2**: Wilayah & Dokumen
+  3. **Langkah 3**: Pendidikan & Minat
+  4. **Langkah 4**: **Prestasi** ([step4.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/wizard/step4.blade.php)) — khusus penambahan/penghapusan prestasi (multi-entry) tanpa mencampur data organisasi/kegiatan.
+  5. **Langkah 5**: **Organisasi & Kegiatan** ([step5.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/wizard/step5.blade.php)) — fitur baru lengkap:
+     - **Searchable Dropdown** berbasis Alpine.js untuk mencari & memilih organisasi terdaftar di database Dispora maupun katalog kegiatan Dispora.
+     - **Opsi Input Manual (Custom Input)** untuk organisasi (`proposed_org_name`) maupun kegiatan (`custom_activity_name`, `custom_organizer`, `activity_year`) yang belum terdaftar di database Dispora.
+     - **Status Keikutsertaan** (`Sedang Aktif` vs `Pernah Mengikuti` untuk organisasi; `Sedang Aktif / Mengikuti` vs `Pernah Mengikuti` untuk kegiatan) serta dukungan penambahan lebih dari satu entri.
+  6. **Langkah 6**: **Review & Kirim** ([step6.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/wizard/step6.blade.php)) — menampilkan ringkasan terpisah untuk Prestasi (ubah → Langkah 4) dan Organisasi & Kegiatan (ubah → Langkah 5).
+- **Skema & Backend**:
+  - Migrasi [2026_12_01_211000_add_custom_activity_fields_to_participations_table.php](file:///c:/codingan/dispora/kepemudaan/database/migrations/2026_12_01_211000_add_custom_activity_fields_to_participations_table.php) menjadikan `activity_id` nullable dan menambahkan `custom_activity_name`, `custom_organizer`, `activity_year`, serta `participation_status` pada tabel `participations`.
+  - Rute & handler baru pada [routes/web.php](file:///c:/codingan/dispora/kepemudaan/routes/web.php) dan [YouthProfileController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/Youth/YouthProfileController.php) (`storeMembership`, `destroyMembership`, `storeParticipation`, `destroyParticipation`), serta pembaruan tampilan pada [Participation.php](file:///c:/codingan/dispora/kepemudaan/app/Models/Participation.php), [DashboardAggregatorService.php](file:///c:/codingan/dispora/kepemudaan/app/Services/DashboardAggregatorService.php), [role-sidebar.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/components/role-sidebar.blade.php), [youth/dashboard.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/dashboard.blade.php), [youth/status.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/status.blade.php), dan [dispora/youth/show.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/dispora/youth/show.blade.php).

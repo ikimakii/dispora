@@ -128,8 +128,9 @@
              ================================================================ --}}
         <section aria-labelledby="kegiatan-heading">
             <div class="card" style="height:100%">
-                <div class="card-header">
+                <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
                     <h2 id="kegiatan-heading" class="text-h3">Kegiatan Diikuti</h2>
+                    <a href="{{ route('youth.profile.step', 5) }}" class="btn btn-sm btn-link" style="font-size:0.8125rem;">+ Kelola</a>
                 </div>
                 <div class="card-body">
                     @if(!empty($data['activities']))
@@ -137,12 +138,15 @@
                             @foreach($data['activities'] as $act)
                                 <li style="padding:.5rem 0;border-bottom:1px solid var(--color-border)">
                                     <div style="font-weight:600;font-size:.9rem">{{ $act['name'] }}</div>
-                                    <div style="font-size:.8125rem;color:var(--color-muted)">{{ $act['date'] ?? '' }}</div>
+                                    <div style="font-size:.8125rem;color:var(--color-muted)">
+                                        {{ $act['date'] ?? '' }}
+                                        @if(!empty($act['status'])) · {{ $act['status'] }} @endif
+                                    </div>
                                 </li>
                             @endforeach
                         </ul>
                     @else
-                        <p style="color:var(--color-muted);font-size:.9rem">Belum ada kegiatan yang diikuti.</p>
+                        <p style="color:var(--color-muted);font-size:.9rem">Belum ada kegiatan yang diikuti. <a href="{{ route('youth.profile.step', 5) }}">Tambah kegiatan</a>.</p>
                     @endif
                 </div>
             </div>
@@ -153,23 +157,29 @@
              ================================================================ --}}
         <section aria-labelledby="okp-heading">
             <div class="card" style="height:100%">
-                <div class="card-header">
+                <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
                     <h2 id="okp-heading" class="text-h3">Keanggotaan OKP</h2>
+                    <a href="{{ route('youth.profile.step', 5) }}" class="btn btn-sm btn-link" style="font-size:0.8125rem;">+ Kelola</a>
                 </div>
                 <div class="card-body">
                     @if(!empty($data['memberships']))
                         <ul style="list-style:none;padding:0;margin:0">
                             @foreach($data['memberships'] as $m)
                                 <li style="padding:.5rem 0;border-bottom:1px solid var(--color-border)">
-                                    <div style="font-weight:600;font-size:.9rem">{{ $m['org_name'] }}</div>
+                                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;flex-wrap:wrap;">
+                                        <div style="font-weight:600;font-size:.9rem">{{ $m['org_name'] }}</div>
+                                        <span class="badge {{ !empty($m['is_current']) ? 'badge-success' : 'badge-neutral' }}" style="font-size:0.7rem;">
+                                            {{ !empty($m['is_current']) ? 'Sedang Aktif' : 'Pernah Mengikuti' }}
+                                        </span>
+                                    </div>
                                     <div style="font-size:.8125rem;color:var(--color-muted)">
-                                        {{ $m['position'] ?? 'Anggota' }} · {{ $m['start_year'] }}{{ $m['end_year'] ? '–'.$m['end_year'] : '–sekarang' }}
+                                        {{ $m['position'] ?? 'Anggota' }} · {{ $m['start_year'] }}{{ !empty($m['is_current']) ? '–sekarang' : (!empty($m['end_year']) ? '–'.$m['end_year'] : '') }}
                                     </div>
                                 </li>
                             @endforeach
                         </ul>
                     @else
-                        <p style="color:var(--color-muted);font-size:.9rem">Belum terdaftar di OKP mana pun.</p>
+                        <p style="color:var(--color-muted);font-size:.9rem">Belum terdaftar di OKP mana pun. <a href="{{ route('youth.profile.step', 5) }}">Tambah organisasi</a>.</p>
                     @endif
                 </div>
             </div>

@@ -470,5 +470,150 @@ class UpgradeSections1234Test extends TestCase
         $this->assertEquals($this->village->id, $youth->reporting_village_id);
         $this->assertEquals(1, $youth->documents()->where('document_type', 'ktp')->count());
     }
+
+    public function test_wizard_splits_step4_achievements_and_step5_organizations_activities_and_step6_review(): void
+    {
+        $youthUser = User::create([
+            'name'           => 'Pemuda 6 Langkah',
+            'username'       => 'pemuda.sixstep.test',
+            'user_type'      => 'pemuda',
+            'account_status' => 'active',
+            'password'       => bcrypt('secret123'),
+        ]);
+
+        $nikService = app(NikService::class);
+        $youth = Youth::create([
+            'user_id'              => $youthUser->id,
+            'name'                 => 'Pemuda 6 Langkah',
+            'encrypted_nik'        => $nikService->encrypt('1603021508030888'),
+            'nik_fingerprint'      => $nikService->fingerprint('1603021508030888'),
+            'birth_date'           => '2003-08-15',
+            'gender'               => 'L',
+            'identity_village_id'  => $this->village->id,
+            'reporting_village_id' => $this->village->id,
+            'submission_status'    => 'draft',
+            'data_year'            => 2026,
+            'created_by'           => $youthUser->id,
+        ]);
+
+        $org = Organization::create([
+            'name'                => 'KNPI Kabupaten Muara Enim',
+            'type'                => 'OKP',
+            'local_village_id'    => $this->village->id,
+            'verification_status' => 'approved',
+            'created_by'          => $this->disporaAdmin->id,
+        ]);
+
+        $activity = Activity::create([
+            'name'                => 'Pelatihan Pemuda Digital 2026',
+            'start_date'          => '2026-06-10',
+            'location'            => 'Muara Enim',
+            'data_source'         => 'official',
+            'verification_status' => 'approved',
+            'activity_status'     => Activity::STATUS_OFFICIAL,
+            'created_by'          => $this->disporaAdmin->id,
+        ]);
+
+        // 1. Langkah 4 khusus Prestasi (tidak mencampur form organisasi/kegiatan)
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 4]))
+            ->assertStatus(200)
+            ->assertSee('Langkah 4: Prestasi')
+            ->assertDontSee('Riwayat Organisasi');
+
+        // 2. Langkah 5 khusus Organisasi & Kegiatan (memuat dropdown organisasi & kegiatan Dispora)
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 5]))
+            ->assertStatus(200)
+            ->assertSee('Langkah 5: Organisasi')
+            ->assertSee('KNPI Kabupaten Muara Enim')
+            ->assertSee('Pelatihan Pemuda Digital 2026');
+
+        // 3. Tambah organisasi terdaftar (Sedang Aktif) + organisasi manual (Pernah Mengikuti)
+        $this->actingAs($youthUser)
+            ->post(route('youth.membership.store'), [
+                'org_source'           => 'registered',
+                'organization_id'      => $org->id,
+                'participation_status' => 'active',
+                'position'             => 'Sekretaris Bidang',
+                'start_year'           => 2025,
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->actingAs($youthUser)
+            ->post(route('youth.membership.store'), [
+                'org_source'           => 'manual',
+                'proposed_org_name'    => 'Komunitas Fotografi Serasan',
+                'participation_status' => 'past',
+                'position'             => 'Anggota',
+                'start_year'           => 2022,
+                'end_year'             => 2024,
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->assertEquals(2, $youth->memberships()->count());
+        $this->assertDatabaseHas('memberships', [
+            'youth_id'        => $youth->id,
+            'organization_id' => $org->id,
+            'is_current'      => true,
+        ]);
+        $this->assertDatabaseHas('memberships', [
+            'youth_id'          => $youth->id,
+            'organization_id'   => null,
+            'proposed_org_name' => 'Komunitas Fotografi Serasan',
+            'is_current'        => false,
+            'end_year'          => 2024,
+        ]);
+
+        // 4. Tambah kegiatan terdaftar + kegiatan manual
+        $this->actingAs($youthUser)
+            ->post(route('youth.participation.store'), [
+                'activity_source'               => 'registered',
+                'activity_id'                   => $activity->id,
+                'activity_participation_status' => 'pernah_mengikuti',
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->actingAs($youthUser)
+            ->post(route('youth.participation.store'), [
+                'activity_source'               => 'manual',
+                'custom_activity_name'          => 'Bootcamp Koding Pemuda Desa',
+                'custom_organizer'              => 'Komunitas IT Enim',
+                'activity_year'                 => 2026,
+                'activity_participation_status' => 'sedang_mengikuti',
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->assertEquals(2, $youth->participations()->count());
+        $this->assertDatabaseHas('participations', [
+            'youth_id'             => $youth->id,
+            'activity_id'          => null,
+            'custom_activity_name' => 'Bootcamp Koding Pemuda Desa',
+            'participation_status' => 'sedang_mengikuti',
+        ]);
+
+        // 5. Langkah 6 Review & Kirim menampilkan keduanya secara terpisah
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 6]))
+            ->assertStatus(200)
+            ->assertSee('Langkah 6: Review')
+            ->assertSee('KNPI Kabupaten Muara Enim')
+            ->assertSee('Komunitas Fotografi Serasan')
+            ->assertSee('Bootcamp Koding Pemuda Desa');
+
+        // 6. Hapus 1 organisasi dan 1 kegiatan milik sendiri berhasil
+        $manualOrg = $youth->memberships()->whereNull('organization_id')->firstOrFail();
+        $this->actingAs($youthUser)
+            ->delete(route('youth.membership.destroy', $manualOrg->id))
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $manualAct = $youth->participations()->whereNull('activity_id')->firstOrFail();
+        $this->actingAs($youthUser)
+            ->delete(route('youth.participation.destroy', $manualAct->id))
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->assertEquals(1, $youth->memberships()->count());
+        $this->assertEquals(1, $youth->participations()->count());
+    }
 }
 

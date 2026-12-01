@@ -188,9 +188,13 @@
                 <x-icon name="file-text" size="16" />
                 <span>Isi / Ubah Profil Pemuda</span>
             </a>
-            <a href="{{ route('youth.profile.step', 4) }}" class="sidebar-nav-item">
+            <a href="{{ route('youth.profile.step', 4) }}" class="sidebar-nav-item {{ request()->is('pemuda/profil/4') ? 'active' : '' }}">
                 <x-icon name="trophy" size="16" />
                 <span>Prestasi Pemuda</span>
+            </a>
+            <a href="{{ route('youth.profile.step', 5) }}" class="sidebar-nav-item {{ request()->is('pemuda/profil/5') ? 'active' : '' }}">
+                <x-icon name="landmark" size="16" />
+                <span>Organisasi &amp; Kegiatan</span>
             </a>
             <a href="{{ route('youth.status') }}" class="sidebar-nav-item {{ request()->routeIs('youth.status') ? 'active' : '' }}">
                 <x-icon name="clock" size="16" />

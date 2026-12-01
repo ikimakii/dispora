@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Profil Pemuda — Langkah ' . $step . ' dari 5')
+@section('title', 'Profil Pemuda — Langkah ' . $step . ' dari 6')
 
 @section('content')
-<div style="max-width:720px;margin:0 auto;padding:var(--space-8);">
+<div style="max-width:820px;margin:0 auto;padding:var(--space-8) var(--space-4);">
 
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
@@ -27,14 +27,15 @@
         Profil Pemuda
     </h1>
 
-    {{-- Penunjuk langkah --}}
+    {{-- Penunjuk langkah (6 Langkah Terstruktur) --}}
     @php
         $steps = [
             1 => 'Identitas',
             2 => 'Wilayah & Dokumen',
             3 => 'Pendidikan & Minat',
-            4 => 'Organisasi & Kegiatan',
-            5 => 'Review & Kirim',
+            4 => 'Prestasi',
+            5 => 'Organisasi & Kegiatan',
+            6 => 'Review & Kirim',
         ];
     @endphp
 
@@ -50,12 +51,16 @@
         </div>
 
         {{-- Step indicators (tersembunyi di layar kecil kecuali yang aktif) --}}
-        <div class="wizard-steps" role="list" aria-label="Langkah formulir" style="margin-top:var(--space-3);">
+        <div class="wizard-steps" role="list" aria-label="Langkah formulir" style="margin-top:var(--space-3);padding-bottom:var(--space-1);">
             @foreach($steps as $n => $label)
                 @php
                     $state = $n < $step ? 'done' : ($n === $step ? 'active' : '');
                 @endphp
-                <div class="wizard-step {{ $state }}" role="listitem">
+                <a href="{{ route('youth.profile.step', ['step' => $n]) }}"
+                   class="wizard-step {{ $state }}"
+                   role="listitem"
+                   style="text-decoration:none;"
+                   @if($n === $step) aria-current="step" @endif>
                     <div class="wizard-step__indicator" aria-hidden="true">
                         @if($n < $step)
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -64,7 +69,7 @@
                         @endif
                     </div>
                     <span class="wizard-step__label">{{ $label }}</span>
-                </div>
+                </a>
                 @if(!$loop->last)
                     <div class="wizard-connector {{ $n < $step ? 'done' : '' }}" aria-hidden="true"></div>
                 @endif
