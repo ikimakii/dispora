@@ -30,7 +30,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('support.status.check') }}">
+        <form method="POST" action="{{ route('support.status.check') }}" data-no-confirm>
             @csrf
 
             <div style="margin-bottom: var(--space-4);">

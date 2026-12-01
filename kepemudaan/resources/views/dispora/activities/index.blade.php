@@ -165,10 +165,14 @@
                                     <td style="text-align: right; white-space: nowrap;">
                                         <div style="display: inline-flex; gap: 0.3rem;">
                                             <button type="button" @click="editId = (editId === {{ $act->id }} ? null : {{ $act->id }})" class="btn btn-secondary btn-sm">Edit</button>
-                                            <form method="POST" action="{{ route('dispora.activities.destroy', $act) }}" style="margin: 0;">
+                                            <form method="POST" action="{{ route('dispora.activities.destroy', $act) }}" style="margin: 0;"
+                                                  data-confirm-title="Hapus Kegiatan"
+                                                  data-confirm="Apakah Anda yakin ingin menghapus kegiatan '{{ $act->name }}' secara permanen?"
+                                                  data-confirm-tone="danger"
+                                                  data-confirm-label="Ya, Hapus">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Hapus kegiatan ini?')">Hapus</button>
+                                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                             </form>
                                         </div>
                                     </td>

@@ -615,5 +615,184 @@ class UpgradeSections1234Test extends TestCase
         $this->assertEquals(1, $youth->memberships()->count());
         $this->assertEquals(1, $youth->participations()->count());
     }
+
+    public function test_wizard_stages_steps_1_to_3_and_saves_permanently_only_at_step6_review(): void
+    {
+        $edu = \App\Models\EducationLevel::firstOrCreate(
+            ['name' => 'SMA/SMK Sederajat'],
+            ['sort_order' => 4, 'is_active' => true]
+        );
+
+        $youthUser = User::create([
+            'name'           => 'Pemuda Final Save',
+            'username'       => 'pemuda.finalsave.test',
+            'user_type'      => 'pemuda',
+            'account_status' => 'active',
+            'password'       => bcrypt('secret123'),
+        ]);
+
+        $nikService = app(NikService::class);
+        $youth = Youth::create([
+            'user_id'           => $youthUser->id,
+            'name'              => 'Pemuda Final Save',
+            'encrypted_nik'     => $nikService->encrypt('1603021508030999'),
+            'nik_fingerprint'   => $nikService->fingerprint('1603021508030999'),
+            'birth_date'        => '2003-08-15',
+            'gender'            => 'L',
+            'submission_status' => 'draft',
+            'data_year'         => 2026,
+            'created_by'        => $youthUser->id,
+        ]);
+
+        // Langkah 1-3 tidak lagi menampilkan tombol "Simpan Draft"
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 1]))
+            ->assertStatus(200)
+            ->assertDontSee('Simpan Draft');
+
+        // POST Step 1 -> staged di session, BELUM ditulis ke DB
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 1]), [
+                'birth_place' => 'Muara Enim Kota',
+                'phone'       => '081234567890',
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 2]));
+
+        $youth->refresh();
+        $this->assertNull($youth->birth_place);
+
+        // POST Step 2 -> staged desa + dokumen PDF di session, BELUM ditulis ke DB
+        $fakePdf = \Illuminate\Http\UploadedFile::fake()->createWithContent(
+            'ktp-final.pdf',
+            "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\n%%EOF"
+        );
+
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 2]), [
+                'identity_district_id' => $this->district->id,
+                'identity_village_id'  => $this->village->id,
+                'identity_address'     => 'Jl. Serasan Sekundang No. 9',
+                'document_type'        => 'ktp',
+                'identity_document'    => $fakePdf,
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 3]));
+
+        $youth->refresh();
+        $this->assertNull($youth->identity_village_id);
+        $this->assertEquals(0, $youth->documents()->count());
+
+        // POST Step 3 -> staged pendidikan di session
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 3]), [
+                'education_level_id' => $edu->id,
+                'school_name'        => 'SMAN 1 Muara Enim',
+                'student_status'     => 'tidak',
+                'employment_status'  => 'wirausaha',
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 4]));
+
+        // POST Step 4 -> staged prestasi di session (tanpa tombol Tambah ke Daftar, belum ditulis ke DB)
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 4]))
+            ->assertStatus(200)
+            ->assertDontSee('Tambah ke Daftar Prestasi');
+
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 4]), [
+                'achievements' => [
+                    [
+                        'title'       => 'Juara 1 Pemuda Pelopor Muara Enim',
+                        'level'       => 'kabupaten',
+                        'year'        => 2025,
+                        'description' => 'Dispora Muara Enim',
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 5]));
+
+        $this->assertEquals(0, $youth->achievements()->count());
+
+        // POST Step 5 -> staged organisasi terdaftar + manual & kegiatan manual di session (belum ditulis ke DB)
+        $org = Organization::create([
+            'name'                => 'Karang Taruna Serasan Test',
+            'type'                => 'karang_taruna',
+            'local_village_id'    => $this->village->id,
+            'verification_status' => 'approved',
+            'created_by'          => $this->disporaAdmin->id,
+        ]);
+
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 5]))
+            ->assertStatus(200)
+            ->assertDontSee('Tambah ke Daftar Organisasi')
+            ->assertDontSee('Tambah ke Daftar Kegiatan');
+
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 5]), [
+                'organizations' => [
+                    [
+                        'org_source'           => 'registered',
+                        'organization_id'      => $org->id,
+                        'participation_status' => 'active',
+                        'position'             => 'Bendahara',
+                        'start_year'           => 2025,
+                    ],
+                    [
+                        'org_source'           => 'manual',
+                        'proposed_org_name'    => 'Remaja Masjid Al-Falah',
+                        'participation_status' => 'past',
+                        'position'             => 'Anggota',
+                        'start_year'           => 2022,
+                        'end_year'             => 2024,
+                    ],
+                ],
+                'activities' => [
+                    [
+                        'activity_source'               => 'manual',
+                        'custom_activity_name'          => 'Pelatihan Desain Grafis Pemuda',
+                        'custom_organizer'              => 'Komunitas Kreatif',
+                        'activity_year'                 => 2026,
+                        'activity_participation_status' => 'sedang_mengikuti',
+                    ],
+                ],
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 6]));
+
+        $this->assertEquals(0, $youth->memberships()->count());
+        $this->assertEquals(0, $youth->participations()->count());
+
+        // GET Step 6 Review -> menampilkan seluruh data sementara (Steps 1-5) & tombol Simpan akhir + dialog konfirmasi
+        $this->actingAs($youthUser)
+            ->get(route('youth.profile.step', ['step' => 6]))
+            ->assertStatus(200)
+            ->assertSee('Muara Enim Kota')
+            ->assertSee('SMAN 1 Muara Enim')
+            ->assertSee('ktp-final.pdf')
+            ->assertSee('Juara 1 Pemuda Pelopor Muara Enim')
+            ->assertSee('Karang Taruna Serasan Test')
+            ->assertSee('Remaja Masjid Al-Falah')
+            ->assertSee('Pelatihan Desain Grafis Pemuda')
+            ->assertSee('Simpan Data (Draft)')
+            ->assertSee('Simpan &amp; Kirim Pengajuan', false)
+            ->assertSee('portal-confirm-modal');
+
+        // POST Step 6 action_mode=save_draft -> BARU menyimpan seluruh data Langkah 1-5 + PDF ke DB sekaligus
+        $this->actingAs($youthUser)
+            ->post(route('youth.profile.save', ['step' => 6]), [
+                'action_mode' => 'save_draft',
+            ])
+            ->assertRedirect(route('youth.profile.step', ['step' => 6]));
+
+        $youth->refresh();
+        $this->assertEquals('Muara Enim Kota', $youth->birth_place);
+        $this->assertEquals('081234567890', $youth->phone);
+        $this->assertEquals($this->village->id, $youth->identity_village_id);
+        $this->assertEquals($this->village->id, $youth->reporting_village_id);
+        $this->assertEquals($edu->id, $youth->education_level_id);
+        $this->assertEquals(1, $youth->documents()->where('document_type', 'ktp')->count());
+        $this->assertEquals(1, $youth->achievements()->where('title', 'Juara 1 Pemuda Pelopor Muara Enim')->count());
+        $this->assertEquals(2, $youth->memberships()->count());
+        $this->assertEquals(1, $youth->participations()->where('custom_activity_name', 'Pelatihan Desain Grafis Pemuda')->count());
+    }
 }
 

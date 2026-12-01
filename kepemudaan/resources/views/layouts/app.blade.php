@@ -101,7 +101,11 @@
                         <a href="{{ route('profile.show') }}" class="site-header__user-pill" title="Lihat Profil & Pengaturan Akun">
                             <span>{{ auth()->user()->name }}</span>
                         </a>
-                        <form method="POST" action="{{ route('logout') }}" style="display:inline;margin:0;">
+                        <form method="POST" action="{{ route('logout') }}" style="display:inline;margin:0;"
+                              data-confirm-title="Konfirmasi Keluar"
+                              data-confirm="Apakah Anda yakin ingin keluar dari sesi Portal Kepemudaan?"
+                              data-confirm-tone="warning"
+                              data-confirm-label="Ya, Keluar">
                             @csrf
                             <button type="submit" class="btn-header-logout" title="Keluar dari akun">
                                 <x-icon name="log-out" size="14" />
@@ -285,7 +289,209 @@
         </script>
     @endif
 
+    {{-- Global Custom Confirmation Dialog Modal (untuk semua aksi Simpan / Edit / Hapus / Proses) --}}
+    <div
+        id="portal-confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portal-confirm-title"
+        aria-describedby="portal-confirm-message"
+        style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.58);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:1rem;"
+    >
+        <div
+            id="portal-confirm-card"
+            style="width:100%;max-width:440px;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-border);border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,0.32);overflow:hidden;transform:scale(0.96);opacity:0;transition:transform 160ms ease,opacity 160ms ease;"
+        >
+            <div style="padding:1.35rem 1.35rem 1rem;display:flex;gap:0.9rem;align-items:flex-start;">
+                <div
+                    id="portal-confirm-icon-wrap"
+                    style="width:42px;height:42px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(22,58,99,0.12);color:var(--color-brand-700, #163a63);"
+                    aria-hidden="true"
+                >
+                    <svg id="portal-confirm-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </div>
+                <div style="flex:1;min-width:0;">
+                    <h3 id="portal-confirm-title" style="margin:0 0 0.35rem 0;font-size:1.05rem;font-weight:700;color:var(--color-ink);">
+                        Konfirmasi Tindakan
+                    </h3>
+                    <p id="portal-confirm-message" style="margin:0;font-size:0.875rem;line-height:1.55;color:var(--color-ink-muted);">
+                        Apakah Anda yakin ingin melanjutkan proses ini?
+                    </p>
+                </div>
+            </div>
+            <div style="padding:0.9rem 1.35rem 1.25rem;display:flex;justify-content:flex-end;gap:0.6rem;background:var(--color-surface-muted);border-top:1px solid var(--color-border);">
+                <button type="button" id="portal-confirm-cancel" class="btn btn-secondary btn-sm" style="min-height:38px;padding:0 1rem;border-radius:8px;">
+                    Batal
+                </button>
+                <button type="button" id="portal-confirm-ok" class="btn btn-primary btn-sm" style="min-height:38px;padding:0 1.15rem;border-radius:8px;">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
     @stack('scripts')
+
+    {{-- Script Global Confirmation Dialog untuk seluruh form Simpan, Edit, Hapus, dll. --}}
+    <script>
+    (function () {
+        const modal = document.getElementById('portal-confirm-modal');
+        const card = document.getElementById('portal-confirm-card');
+        const titleEl = document.getElementById('portal-confirm-title');
+        const msgEl = document.getElementById('portal-confirm-message');
+        const iconWrap = document.getElementById('portal-confirm-icon-wrap');
+        const iconSvg = document.getElementById('portal-confirm-icon');
+        const cancelBtn = document.getElementById('portal-confirm-cancel');
+        const okBtn = document.getElementById('portal-confirm-ok');
+
+        if (!modal || !card) return;
+
+        let pendingForm = null;
+        let pendingSubmitter = null;
+
+        function applyTone(tone) {
+            okBtn.style.background = '';
+            okBtn.style.borderColor = '';
+            okBtn.style.color = '#fff';
+
+            if (tone === 'danger') {
+                iconWrap.style.background = 'rgba(220, 38, 38, 0.12)';
+                iconWrap.style.color = '#dc2626';
+                iconSvg.innerHTML = '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>';
+                okBtn.style.background = '#dc2626';
+                okBtn.style.borderColor = '#dc2626';
+            } else if (tone === 'warning') {
+                iconWrap.style.background = 'rgba(217, 119, 6, 0.14)';
+                iconWrap.style.color = '#d97706';
+                iconSvg.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
+                okBtn.style.background = '#d97706';
+                okBtn.style.borderColor = '#d97706';
+            } else {
+                iconWrap.style.background = 'rgba(22, 58, 99, 0.12)';
+                iconWrap.style.color = 'var(--color-brand-700, #163a63)';
+                iconSvg.innerHTML = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+            }
+        }
+
+        function openConfirmModal({ title, message, tone, okLabel }) {
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            okBtn.textContent = okLabel;
+            applyTone(tone);
+            modal.style.display = 'flex';
+            requestAnimationFrame(() => {
+                card.style.transform = 'scale(1)';
+                card.style.opacity = '1';
+                okBtn.focus();
+            });
+        }
+
+        function closeConfirmModal() {
+            card.style.transform = 'scale(0.96)';
+            card.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 140);
+            pendingForm = null;
+            pendingSubmitter = null;
+        }
+
+        cancelBtn.addEventListener('click', closeConfirmModal);
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeConfirmModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeConfirmModal();
+            }
+        });
+
+        okBtn.addEventListener('click', function () {
+            if (!pendingForm) return;
+            const form = pendingForm;
+            const submitter = pendingSubmitter;
+            closeConfirmModal();
+
+            // Hapus temp input lama bila ada
+            form.querySelectorAll('input[data-temp-submitter="1"]').forEach(el => el.remove());
+
+            // Pertahankan name & value tombol submit yang diklik (penting untuk form multi-tombol)
+            if (submitter && submitter.name) {
+                const hidden = document.createElement('input');
+                hidden.type = 'hidden';
+                hidden.name = submitter.name;
+                hidden.value = submitter.value || '';
+                hidden.setAttribute('data-temp-submitter', '1');
+                form.appendChild(hidden);
+            }
+
+            form.dataset.portalConfirmed = 'true';
+            HTMLFormElement.prototype.submit.call(form);
+        });
+
+        // Tangkap seluruh submit form mutasi data (POST/PUT/PATCH/DELETE) di fase bubbling
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            if (!(form instanceof HTMLFormElement)) return;
+            if (e.defaultPrevented) return;
+
+            if (form.dataset.portalConfirmed === 'true') {
+                delete form.dataset.portalConfirmed;
+                return;
+            }
+
+            const method = (form.getAttribute('method') || 'GET').toUpperCase();
+            if (method === 'GET') return;
+
+            const submitter = e.submitter || document.activeElement;
+            if (form.hasAttribute('data-no-confirm') || (submitter && submitter.hasAttribute && submitter.hasAttribute('data-no-confirm'))) {
+                return;
+            }
+
+            // Pastikan validasi HTML5 jalan terlebih dahulu sebelum menampilkan dialog konfirmasi
+            if (!form.noValidate && typeof form.reportValidity === 'function' && !form.reportValidity()) {
+                e.preventDefault();
+                return;
+            }
+
+            const spoofedMethodEl = form.querySelector('input[name="_method"]');
+            const effectiveMethod = spoofedMethodEl ? spoofedMethodEl.value.toUpperCase() : method;
+
+            let defaultTitle = 'Konfirmasi Simpan Data';
+            let defaultMessage = 'Apakah Anda yakin data yang diisi sudah benar dan ingin menyimpannya?';
+            let defaultTone = 'primary';
+            let defaultOkLabel = 'Ya, Simpan';
+
+            if (effectiveMethod === 'DELETE') {
+                defaultTitle = 'Konfirmasi Hapus Data';
+                defaultMessage = 'Data yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin menghapus data ini?';
+                defaultTone = 'danger';
+                defaultOkLabel = 'Ya, Hapus';
+            } else if (effectiveMethod === 'PUT' || effectiveMethod === 'PATCH') {
+                defaultTitle = 'Konfirmasi Simpan Perubahan';
+                defaultMessage = 'Apakah Anda yakin ingin menyimpan perubahan data ini?';
+                defaultTone = 'primary';
+                defaultOkLabel = 'Ya, Simpan Perubahan';
+            }
+
+            const getAttr = (name) =>
+                (submitter && submitter.getAttribute && submitter.getAttribute(name)) ||
+                form.getAttribute(name);
+
+            const title = getAttr('data-confirm-title') || defaultTitle;
+            const message = getAttr('data-confirm') || defaultMessage;
+            const tone = getAttr('data-confirm-tone') || defaultTone;
+            const okLabel = getAttr('data-confirm-label') || defaultOkLabel;
+
+            e.preventDefault();
+            pendingForm = form;
+            pendingSubmitter = (submitter && (submitter.tagName === 'BUTTON' || submitter.tagName === 'INPUT')) ? submitter : null;
+            openConfirmModal({ title, message, tone, okLabel });
+        }, false);
+    })();
+    </script>
 
     {{-- Script Toggle Tema Light/Dark & Auto-Dismiss Toast --}}
     <script>

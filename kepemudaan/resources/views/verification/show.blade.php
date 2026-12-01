@@ -211,7 +211,7 @@
         <div class="modal-header">
             <h2 class="text-h3" id="judul-modal-setujui" style="margin: 0; color: var(--color-heading);">Konfirmasi Persetujuan</h2>
         </div>
-        <form method="POST" action="{{ route('verification.approve', $submission->id) }}" id="form-setujui">
+        <form method="POST" action="{{ route('verification.approve', $submission->id) }}" id="form-setujui" data-no-confirm>
             @csrf
             <div class="modal-body">
                 <p class="text-body" style="color: var(--color-ink); margin: 0;">
@@ -236,7 +236,7 @@
         <div class="modal-header">
             <h2 class="text-h3" id="judul-modal-kembalikan">Kembalikan untuk Perbaikan</h2>
         </div>
-        <form method="POST" action="{{ route('verification.return', $submission->id) }}">
+        <form method="POST" action="{{ route('verification.return', $submission->id) }}" data-no-confirm>
             @csrf
             <div class="modal-body">
                 <p class="text-body" style="color:var(--color-ink-muted);margin-bottom:var(--space-4);">
@@ -277,7 +277,7 @@
         <div class="modal-header">
             <h2 class="text-h3" id="judul-modal-tolak" style="color:var(--color-danger-fg);">Tolak Pengajuan</h2>
         </div>
-        <form method="POST" action="{{ route('verification.reject', $submission->id) }}">
+        <form method="POST" action="{{ route('verification.reject', $submission->id) }}" data-no-confirm>
             @csrf
             <div class="modal-body">
                 <p class="text-body" style="color:var(--color-ink-muted);margin-bottom:var(--space-4);">

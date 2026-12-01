@@ -129,10 +129,14 @@
                                     <x-icon name="pencil" size="14" />
                                     <span>Edit</span>
                                 </button>
-                                <form method="POST" action="{{ route('dispora.announcements.destroy', $a) }}" style="margin: 0;">
+                                <form method="POST" action="{{ route('dispora.announcements.destroy', $a) }}" style="margin: 0;"
+                                      data-confirm-title="Hapus Pengumuman"
+                                      data-confirm="Apakah Anda yakin ingin menghapus pengumuman '{{ $a->title }}' secara permanen?"
+                                      data-confirm-tone="danger"
+                                      data-confirm-label="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Hapus pengumuman ini secara permanen?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
                                         <x-icon name="trash-2" size="14" />
                                         <span>Hapus</span>
                                     </button>

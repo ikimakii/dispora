@@ -45,7 +45,7 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('login') }}" novalidate>
+                <form method="POST" action="{{ route('login') }}" data-no-confirm novalidate>
                     @csrf
 
                     {{-- Username --}}

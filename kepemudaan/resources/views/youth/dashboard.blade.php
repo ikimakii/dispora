@@ -45,8 +45,8 @@
                         $status = $data['submission_status'];
                         $statusLabel = [
                             'draft'               => 'Draft',
-                            'pending_desa'        => 'Menunggu Verifikasi Desa',
-                            'pending_kecamatan'   => 'Menunggu Verifikasi Kecamatan',
+                            'pending_desa'        => 'Menunggu Verifikasi Operator Kelurahan/Desa',
+                            'pending_kecamatan'   => 'Menunggu Verifikasi Operator Kecamatan',
                             'pending_dispora'     => 'Menunggu Verifikasi Dispora',
                             'needs_revision'      => 'Perlu Revisi',
                             'rejected'            => 'Ditolak',

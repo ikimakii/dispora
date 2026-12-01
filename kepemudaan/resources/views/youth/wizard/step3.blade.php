@@ -1,7 +1,7 @@
 @extends('youth.wizard.layout')
 
 @section('step-content')
-<form method="POST" action="{{ route('youth.profile.save', ['step' => 3]) }}" novalidate>
+<form method="POST" action="{{ route('youth.profile.save', ['step' => 3]) }}" data-no-confirm novalidate>
     @csrf
     <div class="card-header">
         <h2 class="text-h3">Langkah 3: Pendidikan & Minat</h2>
@@ -22,7 +22,7 @@
             >
                 <option value="">— Pilih Pendidikan —</option>
                 @foreach($education_levels as $edu)
-                    <option value="{{ $edu->id }}" {{ old('education_level_id', $youth?->education_level_id) == $edu->id ? 'selected' : '' }}>
+                    <option value="{{ $edu->id }}" {{ old('education_level_id', $staged['education_level_id'] ?? $youth?->education_level_id) == $edu->id ? 'selected' : '' }}>
                         {{ $edu->name }}
                     </option>
                 @endforeach
@@ -46,7 +46,7 @@
                 id="school_name"
                 name="school_name"
                 class="form-control"
-                value="{{ old('school_name', $youth?->school_name) }}"
+                value="{{ old('school_name', $staged['school_name'] ?? $youth?->school_name) }}"
                 maxlength="200"
             >
         </div>
@@ -66,7 +66,7 @@
                     ] as $val => $label)
                         <label style="display:flex;align-items:center;gap:var(--space-2);cursor:pointer;font-size:.9375rem;">
                             <input type="radio" name="student_status" value="{{ $val }}"
-                                {{ old('student_status', $youth?->student_status) === $val ? 'checked' : '' }}
+                                {{ old('student_status', $staged['student_status'] ?? $youth?->student_status) === $val ? 'checked' : '' }}
                                 style="width:18px;height:18px;accent-color:var(--color-brand-700);">
                             {{ $label }}
                         </label>
@@ -91,7 +91,7 @@
                     ] as $val => $label)
                         <label style="display:flex;align-items:center;gap:var(--space-2);cursor:pointer;font-size:.9375rem;">
                             <input type="radio" name="employment_status" value="{{ $val }}"
-                                {{ old('employment_status', $youth?->employment_status) === $val ? 'checked' : '' }}
+                                {{ old('employment_status', $staged['employment_status'] ?? $youth?->employment_status) === $val ? 'checked' : '' }}
                                 style="width:18px;height:18px;accent-color:var(--color-brand-700);">
                             {{ $label }}
                         </label>
@@ -132,12 +132,10 @@
         <a href="{{ route('youth.profile.step', ['step' => 2]) }}" class="btn btn-secondary">
             ← Kembali
         </a>
-        <div style="display:flex;gap:var(--space-3);">
-            <button type="submit" name="draft_only" value="1" class="btn btn-secondary">
-                Simpan Draft
-            </button>
+        <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <span class="text-caption" style="color:var(--color-ink-muted);">Penyimpanan akhir dilakukan di Langkah 6</span>
             <button type="submit" class="btn btn-primary">
-                Simpan & Lanjut →
+                Lanjut ke Prestasi →
             </button>
         </div>
     </div>

@@ -71,8 +71,8 @@ class Submission extends Model
     {
         return match ($this->status) {
             'draft'              => 'Draft',
-            'pending_desa'       => 'Menunggu pemeriksaan desa',
-            'pending_kecamatan'  => 'Menunggu pemeriksaan kecamatan',
+            'pending_desa'       => 'Menunggu pemeriksaan Operator Kelurahan/Desa',
+            'pending_kecamatan'  => 'Menunggu pemeriksaan Operator Kecamatan',
             'pending_dispora'    => 'Menunggu pemeriksaan Dispora',
             'needs_revision'     => 'Perlu perbaikan',
             'rejected'           => 'Ditolak',

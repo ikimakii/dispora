@@ -1,7 +1,7 @@
 @extends('youth.wizard.layout')
 
 @section('step-content')
-<form method="POST" action="{{ route('youth.profile.save', ['step' => 1]) }}" novalidate>
+<form method="POST" action="{{ route('youth.profile.save', ['step' => 1]) }}" data-no-confirm novalidate>
     @csrf
     <div class="card-header">
         <h2 class="text-h3">Langkah 1: Identitas Dasar</h2>
@@ -54,7 +54,7 @@
                 id="birth_place"
                 name="birth_place"
                 class="form-control {{ $errors->has('birth_place') ? 'is-invalid' : '' }}"
-                value="{{ old('birth_place', $youth?->birth_place) }}"
+                value="{{ old('birth_place', $staged['birth_place'] ?? $youth?->birth_place) }}"
                 maxlength="100"
                 autocomplete="address-level2"
                 aria-describedby="{{ $errors->has('birth_place') ? 'birth-place-error' : '' }}"
@@ -78,7 +78,7 @@
                 id="phone"
                 name="phone"
                 class="form-control {{ $errors->has('phone') ? 'is-invalid' : '' }}"
-                value="{{ old('phone', $youth?->phone) }}"
+                value="{{ old('phone', $staged['phone'] ?? $youth?->phone) }}"
                 inputmode="tel"
                 maxlength="20"
                 autocomplete="tel"
@@ -106,7 +106,7 @@
                 id="email"
                 name="email"
                 class="form-control {{ $errors->has('email') ? 'is-invalid' : '' }}"
-                value="{{ old('email', $youth?->email) }}"
+                value="{{ old('email', $staged['email'] ?? $youth?->email) }}"
                 inputmode="email"
                 maxlength="150"
                 autocomplete="email"
@@ -124,12 +124,10 @@
         <a href="{{ route('youth.status') }}" class="btn btn-secondary">
             ← Kembali ke Status
         </a>
-        <div style="display:flex;gap:var(--space-3);">
-            <button type="submit" name="draft_only" value="1" class="btn btn-secondary">
-                Simpan Draft
-            </button>
+        <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <span class="text-caption" style="color:var(--color-ink-muted);">Penyimpanan akhir dilakukan di Langkah 6</span>
             <button type="submit" class="btn btn-primary">
-                Simpan & Lanjut →
+                Lanjut ke Wilayah &amp; Dokumen →
             </button>
         </div>
     </div>

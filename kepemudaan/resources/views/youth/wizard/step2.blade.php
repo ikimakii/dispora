@@ -1,7 +1,7 @@
 @extends('youth.wizard.layout')
 
 @section('step-content')
-<form method="POST" action="{{ route('youth.profile.save', ['step' => 2]) }}" enctype="multipart/form-data" novalidate>
+<form method="POST" action="{{ route('youth.profile.save', ['step' => 2]) }}" enctype="multipart/form-data" data-no-confirm novalidate>
     @csrf
     <div class="card-header">
         <h2 class="text-h3">Langkah 2: Wilayah & Dokumen</h2>
@@ -28,7 +28,7 @@
                 >
                     <option value="">— Pilih Kecamatan —</option>
                     @foreach($districts as $district)
-                        <option value="{{ $district->id }}" {{ (old('identity_district_id', $youth?->identityVillage?->district_id) == $district->id) ? 'selected' : '' }}>
+                        <option value="{{ $district->id }}" {{ ($selected_identity_district_id ?? old('identity_district_id', $youth?->identityVillage?->district_id)) == $district->id ? 'selected' : '' }}>
                             {{ $district->name }}
                         </option>
                     @endforeach
@@ -53,11 +53,11 @@
                     class="form-control {{ $errors->has('identity_village_id') ? 'is-invalid' : '' }}"
                     required
                     aria-describedby="village-help {{ $errors->has('identity_village_id') ? 'village-error' : '' }}"
-                    {{ !old('identity_district_id', $youth?->identityVillage?->district_id) ? 'disabled' : '' }}
+                    {{ !($selected_identity_district_id ?? old('identity_district_id', $youth?->identityVillage?->district_id)) ? 'disabled' : '' }}
                 >
                     <option value="">— Pilih Desa/Kelurahan —</option>
                     @foreach($villages as $village)
-                        <option value="{{ $village->id }}" {{ old('identity_village_id', $youth?->identity_village_id) == $village->id ? 'selected' : '' }}>
+                        <option value="{{ $village->id }}" {{ ($selected_identity_village_id ?? old('identity_village_id', $youth?->identity_village_id)) == $village->id ? 'selected' : '' }}>
                             {{ ($village->type === 'kelurahan' ? 'Kel. ' : 'Desa ') . $village->name }}
                         </option>
                     @endforeach
@@ -81,7 +81,7 @@
                     rows="2"
                     maxlength="500"
                     style="resize:vertical;"
-                >{{ old('identity_address', $youth?->identity_address) }}</textarea>
+                >{{ old('identity_address', $staged['identity_address'] ?? $youth?->identity_address) }}</textarea>
             </div>
         </fieldset>
 
@@ -104,7 +104,7 @@
                 >
                     <option value="">— Sama dengan alamat KTP —</option>
                     @foreach($districts as $district)
-                        <option value="{{ $district->id }}" {{ (old('domicile_district_id', $youth?->domicileVillage?->district_id) == $district->id) ? 'selected' : '' }}>
+                        <option value="{{ $district->id }}" {{ ($selected_domicile_district_id ?? old('domicile_district_id', $youth?->domicileVillage?->district_id)) == $district->id ? 'selected' : '' }}>
                             {{ $district->name }}
                         </option>
                     @endforeach
@@ -117,11 +117,11 @@
                     id="domicile_village_id"
                     name="domicile_village_id"
                     class="form-control"
-                    {{ !old('domicile_district_id', $youth?->domicileVillage?->district_id) ? 'disabled' : '' }}
+                    {{ !($selected_domicile_district_id ?? old('domicile_district_id', $youth?->domicileVillage?->district_id)) ? 'disabled' : '' }}
                 >
                     <option value="">— Sama dengan alamat KTP —</option>
                     @foreach(($domicile_villages ?? collect()) as $village)
-                        <option value="{{ $village->id }}" {{ old('domicile_village_id', $youth?->domicile_village_id) == $village->id ? 'selected' : '' }}>
+                        <option value="{{ $village->id }}" {{ ($selected_domicile_village_id ?? old('domicile_village_id', $youth?->domicile_village_id)) == $village->id ? 'selected' : '' }}>
                             {{ ($village->type === 'kelurahan' ? 'Kel. ' : 'Desa ') . $village->name }}
                         </option>
                     @endforeach
@@ -138,7 +138,7 @@
                     maxlength="500"
                     style="resize:vertical;"
                     placeholder="Kosongkan jika sama dengan alamat KTP"
-                >{{ old('domicile_address', $youth?->domicile_address) }}</textarea>
+                >{{ old('domicile_address', $staged['domicile_address'] ?? $youth?->domicile_address) }}</textarea>
             </div>
         </fieldset>
 
@@ -152,6 +152,22 @@
                 Format yang diterima: <strong>JPEG, PNG, atau PDF</strong>, ukuran maksimal <strong>3 MB</strong>.
                 Dokumen wajib ada sebelum mengirim pengajuan.
             </p>
+
+            {{-- Dokumen sementara yang siap disimpan pada Langkah 6 --}}
+            @if(!empty($staged_document))
+                <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--color-info-bg);border:1px solid #bcd4f0;border-radius:var(--radius-sm);margin-bottom:var(--space-4);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-info-fg)" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <div style="flex:1;min-width:0;">
+                        <p class="text-body-sm" style="font-weight:600;color:var(--color-info-fg);margin:0;">
+                            {{ strtoupper($staged_document['document_type'] ?? 'DOKUMEN') }} — {{ $staged_document['original_name'] ?? 'Berkas terpilih' }}
+                        </p>
+                        <p class="text-caption" style="color:var(--color-ink-muted);margin:0;">
+                            Berkas siap disimpan permanen saat Anda menekan tombol Simpan pada Langkah 6 (Review &amp; Kirim).
+                        </p>
+                    </div>
+                    <span class="badge badge-info">Siap Disimpan</span>
+                </div>
+            @endif
 
             {{-- Dokumen yang sudah ada --}}
             @if($documents->count() > 0)
@@ -238,12 +254,10 @@
         <a href="{{ route('youth.profile.step', ['step' => 1]) }}" class="btn btn-secondary">
             ← Kembali
         </a>
-        <div style="display:flex;gap:var(--space-3);">
-            <button type="submit" name="draft_only" value="1" class="btn btn-secondary">
-                Simpan Draft
-            </button>
+        <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <span class="text-caption" style="color:var(--color-ink-muted);">Penyimpanan akhir dilakukan di Langkah 6</span>
             <button type="submit" class="btn btn-primary">
-                Simpan & Lanjut →
+                Lanjut ke Pendidikan &amp; Minat →
             </button>
         </div>
     </div>

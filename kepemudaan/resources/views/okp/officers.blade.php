@@ -133,10 +133,14 @@
                                         <td style="font-weight: 600;">{{ $off->youth?->name ?? $off->name_snapshot }}</td>
                                         <td>{{ $off->position }}</td>
                                         <td style="text-align: right;">
-                                            <form method="POST" action="{{ route('okp.officers.destroy', $off) }}" style="margin: 0;">
+                                            <form method="POST" action="{{ route('okp.officers.destroy', $off) }}" style="margin: 0;"
+                                                  data-confirm-title="Hapus Pengurus OKP"
+                                                  data-confirm="Apakah Anda yakin ingin menghapus data pengurus ini dari periode kepengurusan?"
+                                                  data-confirm-tone="danger"
+                                                  data-confirm-label="Ya, Hapus">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Hapus pengurus ini?')">Hapus</button>
+                                                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                             </form>
                                         </td>
                                     </tr>

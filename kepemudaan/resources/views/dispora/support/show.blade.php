@@ -238,20 +238,27 @@
 
                     @if($targetUser)
                         {{-- Form Aksi 1: Reset Password Sementara --}}
-                        <form method="POST" action="{{ route('dispora.support.quick_action', $supportRequest) }}" style="margin-bottom: var(--space-4);">
+                        <form method="POST" action="{{ route('dispora.support.quick_action', $supportRequest) }}" style="margin-bottom: var(--space-4);"
+                              data-confirm-title="Reset Kata Sandi Sementara"
+                              data-confirm="Apakah Anda yakin ingin menerbitkan kata sandi sementara untuk akun {{ $targetUser->username }}?"
+                              data-confirm-tone="warning"
+                              data-confirm-label="Ya, Reset Sandi">
                             @csrf
                             <input type="hidden" name="action_type" value="reset_access">
                             <input type="hidden" name="user_id" value="{{ $targetUser->id }}">
                             <input type="hidden" name="reason" value="Pemenuhan tiket bantuan akun {{ $supportRequest->ticket_code }}">
 
-                            <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: var(--font-size-xs); padding: 0.5rem;" onclick="return confirm('Apakah Anda yakin ingin menerbitkan kata sandi sementara untuk akun {{ $targetUser->username }}?')">
+                            <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: var(--font-size-xs); padding: 0.5rem;">
                                 <x-icon name="lock" size="14" />
                                 <span>Reset Kata Sandi Akun {{ $targetUser->username }}</span>
                             </button>
                         </form>
 
                         {{-- Form Aksi 2: Ubah Kontak Akun --}}
-                        <form method="POST" action="{{ route('dispora.support.quick_action', $supportRequest) }}">
+                        <form method="POST" action="{{ route('dispora.support.quick_action', $supportRequest) }}"
+                              data-confirm-title="Perbarui Kontak Akun"
+                              data-confirm="Apakah Anda yakin ingin memperbarui kontak akun {{ $targetUser->username }} dan menyelesaikan tiket ini?"
+                              data-confirm-label="Ya, Simpan Kontak">
                             @csrf
                             <input type="hidden" name="action_type" value="update_contact">
                             <input type="hidden" name="user_id" value="{{ $targetUser->id }}">
@@ -262,7 +269,7 @@
                                 <input type="text" name="new_contact" value="{{ $supportRequest->contact_value }}" required class="form-control" style="width: 100%; padding: 0.4rem 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--font-size-xs);">
                             </div>
 
-                            <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: var(--font-size-xs); padding: 0.5rem;" onclick="return confirm('Perbarui kontak akun {{ $targetUser->username }} dengan data di atas?')">
+                            <button type="submit" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: var(--font-size-xs); padding: 0.5rem;">
                                 <x-icon name="pencil" size="14" />
                                 <span>Simpan Kontak Baru & Selesaikan Tiket</span>
                             </button>

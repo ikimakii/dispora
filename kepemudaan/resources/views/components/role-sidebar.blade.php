@@ -247,7 +247,11 @@
             </a>
         @endif
 
-        <form method="POST" action="{{ route('logout') }}" style="margin: var(--space-2) 0 0;">
+        <form method="POST" action="{{ route('logout') }}" style="margin: var(--space-2) 0 0;"
+              data-confirm-title="Konfirmasi Keluar"
+              data-confirm="Apakah Anda yakin ingin keluar dari sesi Portal Kepemudaan?"
+              data-confirm-tone="warning"
+              data-confirm-label="Ya, Keluar">
             @csrf
             <button type="submit" class="sidebar-nav-item" style="color: var(--color-danger-fg);" title="Keluar dari sesi portal">
                 <x-icon name="log-out" size="16" />

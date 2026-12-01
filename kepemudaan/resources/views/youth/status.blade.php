@@ -49,8 +49,8 @@
                         @php
                             $statusMap = [
                                 'draft'              => ['label' => 'Draft', 'class' => 'badge-neutral'],
-                                'pending_desa'       => ['label' => 'Menunggu pemeriksaan desa', 'class' => 'badge-info'],
-                                'pending_kecamatan'  => ['label' => 'Menunggu pemeriksaan kecamatan', 'class' => 'badge-info'],
+                                'pending_desa'       => ['label' => 'Menunggu pemeriksaan Operator Kelurahan/Desa', 'class' => 'badge-info'],
+                                'pending_kecamatan'  => ['label' => 'Menunggu pemeriksaan Operator Kecamatan', 'class' => 'badge-info'],
                                 'pending_dispora'    => ['label' => 'Menunggu pemeriksaan Dispora', 'class' => 'badge-info'],
                                 'needs_revision'     => ['label' => 'Perlu perbaikan', 'class' => 'badge-warning'],
                                 'rejected'           => ['label' => 'Ditolak', 'class' => 'badge-danger'],
@@ -118,6 +118,13 @@
                                         'submit'          => 'Dikirim',
                                         default           => $action->action,
                                     };
+                                    $stageLabel = match($action->stage) {
+                                        'desa'      => 'pihak Operator Kelurahan/Desa',
+                                        'kecamatan' => 'pihak Operator Kecamatan',
+                                        'dispora'   => 'pihak Verifikator Dispora',
+                                        'pemohon'   => 'pemohon',
+                                        default     => 'petugas ' . $action->stage,
+                                    };
                                 @endphp
                                 <div class="timeline-item">
                                     <div class="timeline-dot {{ $dotClass }}" aria-hidden="true">
@@ -132,7 +139,7 @@
                                     <div class="timeline-content">
                                         <p style="font-weight:600;color:var(--color-ink);margin-bottom:.25rem;">{{ $actionLabel }}</p>
                                         <p class="text-body-sm" style="color:var(--color-ink-muted);">
-                                            Oleh petugas {{ $action->stage }} —
+                                            Oleh {{ $stageLabel }} —
                                             {{ $action->created_at->translatedFormat('j M Y, H.i') }} WIB
                                         </p>
                                         @if($action->reason)
@@ -156,19 +163,19 @@
                                 Lengkapi profil dan kirim pengajuan untuk memulai proses verifikasi.
                                 @break
                             @case('pending_desa')
-                                Pengajuan Anda sedang menunggu pemeriksaan petugas desa. Tidak perlu tindakan dari Anda saat ini.
+                                Pengajuan Anda sedang menunggu pemeriksaan pihak Operator Kelurahan/Desa. Tidak perlu tindakan dari Anda saat ini.
                                 @break
                             @case('pending_kecamatan')
-                                Pengajuan Anda sudah disetujui desa dan sedang menunggu pemeriksaan kecamatan.
+                                Pengajuan Anda sudah disetujui pihak Operator Kelurahan/Desa dan sedang menunggu pemeriksaan pihak Operator Kecamatan.
                                 @break
                             @case('pending_dispora')
-                                Pengajuan Anda sudah disetujui kecamatan dan sedang menunggu pemeriksaan akhir Dispora.
+                                Pengajuan Anda sudah disetujui pihak Operator Kecamatan dan sedang menunggu pemeriksaan akhir Dispora.
                                 @break
                             @case('needs_revision')
                                 Perbaiki isian sesuai catatan petugas dan kirim ulang pengajuan Anda.
                                 @break
                             @case('rejected')
-                                Pengajuan Anda ditolak. Hubungi petugas desa atau kecamatan untuk informasi lebih lanjut.
+                                Pengajuan Anda ditolak. Hubungi pihak Operator Kelurahan/Desa atau Operator Kecamatan untuk informasi lebih lanjut.
                                 @break
                             @case('approved')
                                 Selamat! Profil Anda telah disetujui dan terdaftar di Portal Kepemudaan Muara Enim.
