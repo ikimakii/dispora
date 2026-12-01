@@ -1,0 +1,1421 @@
+{
+    "source": "https://wilayah.id",
+    "regency_code": "16.03",
+    "regency_name": "Kabupaten Muara Enim",
+    "updated_at": "2025-07-04",
+    "synced_at": "2026-12-01T13:55:16+00:00",
+    "districts": [
+        {
+            "code": "16.03.01",
+            "name": "Tanjung Agung",
+            "villages": [
+                {
+                    "code": "16.03.01.2011",
+                    "name": "Embawang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2012",
+                    "name": "Pagar Dewa",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2013",
+                    "name": "Tanjung Bulan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2014",
+                    "name": "Lesung Batu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2015",
+                    "name": "Pandan Enim",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2016",
+                    "name": "Paduraksa",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2017",
+                    "name": "Matas",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2018",
+                    "name": "Tanjung Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2019",
+                    "name": "Muara Emil",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2020",
+                    "name": "Tanjung Karangan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2021",
+                    "name": "Seleman",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2022",
+                    "name": "Penyandingan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2023",
+                    "name": "Tanjung Lalang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.01.2024",
+                    "name": "Pulau Panggung",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.02",
+            "name": "Muara Enim",
+            "villages": [
+                {
+                    "code": "16.03.02.1006",
+                    "name": "Tungkal",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.1007",
+                    "name": "Pasar II Muara Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.1008",
+                    "name": "Pasar III Muara Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.1009",
+                    "name": "Pasar I Muara Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.1010",
+                    "name": "Muara Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.1016",
+                    "name": "Air Lintang",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.02.2001",
+                    "name": "Tanjung Raja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2002",
+                    "name": "Karang Raja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2003",
+                    "name": "Muara Lawai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2004",
+                    "name": "Tanjung Jati",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2005",
+                    "name": "Lubuk Emplas",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2011",
+                    "name": "Kepur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2012",
+                    "name": "Tanjung Serian",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2013",
+                    "name": "Muara Harapan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2014",
+                    "name": "Saka Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.02.2015",
+                    "name": "Harapan Jaya",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.03",
+            "name": "Rambang Niru",
+            "villages": [
+                {
+                    "code": "16.03.03.2001",
+                    "name": "Gemawang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2002",
+                    "name": "Lubuk Raman",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2003",
+                    "name": "Jemenang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2004",
+                    "name": "Tanjung Menang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2005",
+                    "name": "Tebat Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2006",
+                    "name": "Gerinam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2014",
+                    "name": "Suban Jeriji",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2015",
+                    "name": "Air Limau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2016",
+                    "name": "Muara Emburung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2017",
+                    "name": "Manunggal Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2018",
+                    "name": "Air Talas",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2019",
+                    "name": "Air Enau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2020",
+                    "name": "Manunggal Makmur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2021",
+                    "name": "Aur Duri",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2023",
+                    "name": "Kasih Dewa",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.03.2024",
+                    "name": "Air Cekdam",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.04",
+            "name": "Gunung Megang",
+            "villages": [
+                {
+                    "code": "16.03.04.2001",
+                    "name": "Penanggiran",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2002",
+                    "name": "Gunung Megang Luar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2003",
+                    "name": "Gunung Megang Dalam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2004",
+                    "name": "Lubuk Mumpo",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2005",
+                    "name": "Perjito",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2006",
+                    "name": "Tanjung Muning",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2007",
+                    "name": "Tanjung Terang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2016",
+                    "name": "Bangun Sari",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2017",
+                    "name": "Sumaja Makmur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2018",
+                    "name": "Sidomulyo",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2019",
+                    "name": "Pajar Indah",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2020",
+                    "name": "Kayu Ara Sakti",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.04.2021",
+                    "name": "Panang Jaya",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.06",
+            "name": "Gelumbang",
+            "villages": [
+                {
+                    "code": "16.03.06.1010",
+                    "name": "Gelumbang",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.06.2004",
+                    "name": "Gaung Telang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2006",
+                    "name": "Pinang Banjar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2008",
+                    "name": "Segayam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2009",
+                    "name": "Tambangan Kelekar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2011",
+                    "name": "Suka Menang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2013",
+                    "name": "Karang Endah",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2014",
+                    "name": "Jambu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2015",
+                    "name": "Midar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2016",
+                    "name": "Mililian",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2017",
+                    "name": "Pedataran",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2018",
+                    "name": "Teluk Limau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2019",
+                    "name": "Kerta Mulya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2020",
+                    "name": "Sebau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2021",
+                    "name": "Sigam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2022",
+                    "name": "Payabakal",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2023",
+                    "name": "Bitis",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2024",
+                    "name": "Gumai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2025",
+                    "name": "Putak",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2026",
+                    "name": "Talang Taling",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2030",
+                    "name": "Suka Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2031",
+                    "name": "Karang Endah Selatan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.06.2032",
+                    "name": "Betung",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.07",
+            "name": "Lawang Kidul",
+            "villages": [
+                {
+                    "code": "16.03.07.1001",
+                    "name": "Tanjung Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.07.1002",
+                    "name": "Pasar Tanjung Enim",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.07.1003",
+                    "name": "Tanjung Enim Selatan",
+                    "type": "kelurahan"
+                },
+                {
+                    "code": "16.03.07.2004",
+                    "name": "Tegal Rejo",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.07.2005",
+                    "name": "Lingga",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.07.2006",
+                    "name": "Keban Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.07.2007",
+                    "name": "Darmo",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.08",
+            "name": "Semende Darat Laut",
+            "villages": [
+                {
+                    "code": "16.03.08.2001",
+                    "name": "Penindaian",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2002",
+                    "name": "Babatan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2003",
+                    "name": "Muara Dua",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2004",
+                    "name": "Muara Danau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2005",
+                    "name": "Penyandingan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2006",
+                    "name": "Tanah Abang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2007",
+                    "name": "Pagar Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2008",
+                    "name": "Pulau Panggung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2009",
+                    "name": "Karya Nyata",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.08.2010",
+                    "name": "Perapau",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.09",
+            "name": "Semende Darat Tengah",
+            "villages": [
+                {
+                    "code": "16.03.09.2001",
+                    "name": "Tenam Bungkuk",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2002",
+                    "name": "Kota Padang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2003",
+                    "name": "Gunung Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2004",
+                    "name": "Sri Tanjung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2005",
+                    "name": "Tebing Abang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2006",
+                    "name": "Batu Surau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2007",
+                    "name": "Tanjung Raya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2008",
+                    "name": "Muara Tenang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2009",
+                    "name": "Rekimai Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2010",
+                    "name": "Palak Tanah",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2011",
+                    "name": "Kota Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.09.2012",
+                    "name": "Swarna Dwipa",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.10",
+            "name": "Semende Darat Ulu",
+            "villages": [
+                {
+                    "code": "16.03.10.2001",
+                    "name": "Tanjung Tiga",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2002",
+                    "name": "Cahaya Alam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2003",
+                    "name": "Datar Lebar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2004",
+                    "name": "Segamit",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2005",
+                    "name": "Siring Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2006",
+                    "name": "Aremantai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2007",
+                    "name": "Tanjung Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2008",
+                    "name": "Pajar Bulan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2009",
+                    "name": "Pelakat",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.10.2010",
+                    "name": "Danau Gerak",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.11",
+            "name": "Ujan Mas",
+            "villages": [
+                {
+                    "code": "16.03.11.2001",
+                    "name": "Pinang Belarik",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2002",
+                    "name": "Ujan Mas Lama",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2003",
+                    "name": "Ujan Mas Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2004",
+                    "name": "Tanjung Raman",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2005",
+                    "name": "Muara Gula Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2006",
+                    "name": "Muara Gula Lama",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2007",
+                    "name": "Guci",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2008",
+                    "name": "Ulak Bandung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.11.2009",
+                    "name": "Ujan Mas Ulu",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.14",
+            "name": "Lubai",
+            "villages": [
+                {
+                    "code": "16.03.14.2005",
+                    "name": "Aur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2006",
+                    "name": "Beringin",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2007",
+                    "name": "Kota Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2008",
+                    "name": "Pagar Gunung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2009",
+                    "name": "Gunung Raja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2010",
+                    "name": "Tanjung Kemala",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2011",
+                    "name": "Suka Merindu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2014",
+                    "name": "Jiwa Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2020",
+                    "name": "Air Asam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.14.2021",
+                    "name": "Menanti",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.15",
+            "name": "Rambang",
+            "villages": [
+                {
+                    "code": "16.03.15.2001",
+                    "name": "Baru Rambang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2002",
+                    "name": "Sugihan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2003",
+                    "name": "Tanjung Raya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2004",
+                    "name": "Tanjung Dalam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2005",
+                    "name": "Sukarami",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2006",
+                    "name": "Pagar Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2007",
+                    "name": "Sugih Waras",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2008",
+                    "name": "Sumber Rahayu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2009",
+                    "name": "Marga Mulya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2010",
+                    "name": "Kencana Mulia",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2011",
+                    "name": "Negeri Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2012",
+                    "name": "Sugihwaras Barat",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.15.2013",
+                    "name": "Air Keruh",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.16",
+            "name": "Sungai Rotan",
+            "villages": [
+                {
+                    "code": "16.03.16.2001",
+                    "name": "Tanjung Miring",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2002",
+                    "name": "Danau Tampang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2003",
+                    "name": "Kasai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2004",
+                    "name": "Sungai Rotan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2005",
+                    "name": "Sukamerindu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2006",
+                    "name": "Tanding Marga",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2007",
+                    "name": "Muara Lematang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2008",
+                    "name": "Sukadana",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2009",
+                    "name": "Modong",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2010",
+                    "name": "Sukacinta",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2011",
+                    "name": "Penandingan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2012",
+                    "name": "Danau Rata",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2013",
+                    "name": "Paya Angus",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2014",
+                    "name": "Sukarami",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2015",
+                    "name": "Petar Dalam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2016",
+                    "name": "Sukajadi",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2017",
+                    "name": "Sukamaju",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2018",
+                    "name": "Danau Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.16.2019",
+                    "name": "Petar Luar",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.17",
+            "name": "Lembak",
+            "villages": [
+                {
+                    "code": "16.03.17.2007",
+                    "name": "Petanang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2008",
+                    "name": "Talang Nangka",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2009",
+                    "name": "Alai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2010",
+                    "name": "Sungai Duren",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2011",
+                    "name": "Tapus",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2012",
+                    "name": "Lembak",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2013",
+                    "name": "Kemang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2014",
+                    "name": "Lubuk Enau",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2015",
+                    "name": "Alai Selatan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.17.2019",
+                    "name": "Tanjung Baru",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.19",
+            "name": "Benakat",
+            "villages": [
+                {
+                    "code": "16.03.19.2001",
+                    "name": "Padang Bindu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.19.2002",
+                    "name": "Betung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.19.2003",
+                    "name": "Pagar Dewa",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.19.2004",
+                    "name": "Pagarjati",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.19.2005",
+                    "name": "Hidup Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.19.2006",
+                    "name": "Rami Pasai",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.21",
+            "name": "Kelekar",
+            "villages": [
+                {
+                    "code": "16.03.21.2001",
+                    "name": "Embacang Kelekar",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2002",
+                    "name": "Menanti",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2003",
+                    "name": "Menanti Selatan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2004",
+                    "name": "Suban Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2005",
+                    "name": "Pelempang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2006",
+                    "name": "Teluk Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.21.2007",
+                    "name": "Tanjung Medang",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.22",
+            "name": "Muara Belida",
+            "villages": [
+                {
+                    "code": "16.03.22.2001",
+                    "name": "Gedung Buruk",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2002",
+                    "name": "Arisan Musi",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2003",
+                    "name": "Harapan Mulia",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2004",
+                    "name": "Mulia Abadi",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2005",
+                    "name": "Arisan Musi Timur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2006",
+                    "name": "Patra Tani",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2007",
+                    "name": "Tanjung Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.22.2008",
+                    "name": "Kayu Ara Batu",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.23",
+            "name": "Belimbing",
+            "villages": [
+                {
+                    "code": "16.03.23.2001",
+                    "name": "Tanjung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2002",
+                    "name": "Simpang Tanjung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2003",
+                    "name": "Cinta Kasih",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2004",
+                    "name": "Teluk Lubuk",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2005",
+                    "name": "Berugo",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2006",
+                    "name": "Belimbing",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2007",
+                    "name": "Bulang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2008",
+                    "name": "Belimbing Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2009",
+                    "name": "Darmo Kasih",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.23.2010",
+                    "name": "Dalam",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.24",
+            "name": "Belida Darat",
+            "villages": [
+                {
+                    "code": "16.03.24.2001",
+                    "name": "Tanjung Bunut",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2002",
+                    "name": "Babat",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2003",
+                    "name": "Lubuk Semantung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2004",
+                    "name": "Lubuk Getam",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2005",
+                    "name": "Talang Balai",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2006",
+                    "name": "Talang Beliung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2007",
+                    "name": "Sialingan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2008",
+                    "name": "Tanjung Tiga",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2009",
+                    "name": "Ibul",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.24.2010",
+                    "name": "Gaung Asam",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.25",
+            "name": "Lubai Ulu",
+            "villages": [
+                {
+                    "code": "16.03.25.2001",
+                    "name": "Karang Agung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2002",
+                    "name": "Karang Sari",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2003",
+                    "name": "Karang Mulya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2004",
+                    "name": "Sumber Mulya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2005",
+                    "name": "Sumber Asri",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2006",
+                    "name": "Pagar Dewa",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2007",
+                    "name": "Prabumenang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2008",
+                    "name": "Lecah",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2009",
+                    "name": "Mekar Jaya",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2010",
+                    "name": "Lubai Persada",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.25.2011",
+                    "name": "Lubai Makmur",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.26",
+            "name": "Empat Petulai Dangku",
+            "villages": [
+                {
+                    "code": "16.03.26.2001",
+                    "name": "Muara Niru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2002",
+                    "name": "Kahuripan Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2003",
+                    "name": "Pangkalan Babat",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2004",
+                    "name": "Gunung Raja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2005",
+                    "name": "Banuayu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2006",
+                    "name": "Kuripan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2007",
+                    "name": "Kuripan Selatan",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2008",
+                    "name": "Batu Raja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2009",
+                    "name": "Dangku",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.26.2010",
+                    "name": "Siku",
+                    "type": "desa"
+                }
+            ]
+        },
+        {
+            "code": "16.03.27",
+            "name": "Panang Enim",
+            "villages": [
+                {
+                    "code": "16.03.27.2001",
+                    "name": "Lebak Budi",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2002",
+                    "name": "Lambur",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2003",
+                    "name": "Pagar Jati",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2004",
+                    "name": "Tanjung Baru",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2005",
+                    "name": "Sukaraja",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2006",
+                    "name": "Pandan Dulang",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2007",
+                    "name": "Muara Meo",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2008",
+                    "name": "Sugih Waras",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2009",
+                    "name": "Indramayu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2010",
+                    "name": "Bedegung",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2011",
+                    "name": "Padang Bindu",
+                    "type": "desa"
+                },
+                {
+                    "code": "16.03.27.2012",
+                    "name": "Lubuk Nipis",
+                    "type": "desa"
+                }
+            ]
+        }
+    ]
+}
