@@ -3,7 +3,12 @@
 @section('title', 'Periksa Pengajuan')
 
 @section('content')
-<div style="max-width:1200px;margin:0 auto;padding:var(--space-8);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
 
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
@@ -268,6 +273,8 @@
         </button>
     </div>
     @endif
+        </div>
+    </div>
 </div>
 
 {{-- Modal Konfirmasi Setujui (Menggantikan window.confirm bawaan browser) --}}

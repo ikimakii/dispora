@@ -6,7 +6,12 @@
 @php
     $data = $data ?? app(\App\Services\DashboardAggregatorService::class)->getDisporaDashboardData();
 @endphp
-<div style="max-width:1200px;margin:2rem auto;padding:0 1rem">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
 
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
@@ -94,6 +99,8 @@
         </div>
     </section>
 
+        </div>
+    </div>
 </div>
 @endsection
 

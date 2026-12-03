@@ -4,7 +4,12 @@
 @section('description', 'Daftar pengajuan yang perlu diperiksa')
 
 @section('content')
-<div style="max-width:1200px;margin:0 auto;padding:var(--space-8);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
 
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
@@ -29,8 +34,8 @@
         <p class="text-body" style="color:var(--color-ink-muted);margin-top:var(--space-1);">
             Tahap:
             @switch($stage)
-                @case('desa') Pemeriksaan Desa @break
-                @case('kecamatan') Pemeriksaan Kecamatan @break
+                @case('desa') Pemeriksaan Operator Kelurahan/Desa @break
+                @case('kecamatan') Pemeriksaan Operator Kecamatan @break
                 @case('dispora') Pemeriksaan Akhir Dispora @break
             @endswitch
         </p>
@@ -150,6 +155,8 @@
                 </p>
             </div>
         @endif
+    </div>
+        </div>
     </div>
 </div>
 @endsection

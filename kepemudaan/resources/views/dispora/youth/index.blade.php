@@ -35,6 +35,11 @@
 @endphp
 
 <div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
         <a href="{{ route('dispora.dashboard') }}" class="btn-back">
@@ -333,6 +338,8 @@
                 {{ $youths->links() }}
             </div>
         @endif
+    </div>
+        </div>
     </div>
 </div>
 @endsection

@@ -4,7 +4,12 @@
 @section('description', 'Penanganan permohonan bantuan pemulihan akses akun, lupa kontak, dan kendala pengguna')
 
 @section('content')
-<main id="konten-utama" style="max-width: 1200px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
     <div style="margin-bottom: var(--space-4);">
         <a href="{{ route('dispora.dashboard') }}" class="btn-back">
             <x-icon name="arrow-left" size="14" />
@@ -210,6 +215,8 @@
             </div>
         @endif
     </div>
-</main>
+        </div>
+    </div>
+</div>
 @endsection
 

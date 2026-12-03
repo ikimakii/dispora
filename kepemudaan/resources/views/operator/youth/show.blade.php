@@ -9,7 +9,12 @@
     $village = $youth->reportingVillage ?? $youth->identityVillage;
 @endphp
 
-<div style="max-width: 1200px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
     <div style="margin-bottom: var(--space-4);">
         <a href="{{ route('dashboard.operator.youth') }}" class="btn-back">
             <x-icon name="arrow-left" size="14" />
@@ -69,6 +74,8 @@
                     <p style="margin: 0; color: var(--color-ink-muted); font-size: 0.875rem;">Belum ada keanggotaan organisasi tercatat.</p>
                 @endforelse
             </div>
+        </div>
+    </div>
         </div>
     </div>
 </div>

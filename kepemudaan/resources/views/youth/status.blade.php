@@ -15,7 +15,12 @@
         $feedbackReason = $latestFeedback?->reason;
     }
 @endphp
-<div style="max-width:860px;margin:0 auto;padding:var(--space-8);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
 
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
@@ -263,5 +268,7 @@
             </div>
         @endif
     @endif
+        </div>
+    </div>
 </div>
 @endsection

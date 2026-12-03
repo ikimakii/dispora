@@ -3,11 +3,12 @@
 @section('title', 'Edit Profil Pemuda — Dispora Muara Enim')
 
 @section('content')
-<div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
-    <div class="dashboard-layout">
-        <x-role-sidebar />
-
-        <div class="dashboard-main">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
             <div style="margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3);">
                 <div>
                     <a href="{{ route('youth.dashboard') }}" class="btn-back" style="margin-bottom: var(--space-2);">

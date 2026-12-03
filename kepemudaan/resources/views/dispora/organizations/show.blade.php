@@ -17,7 +17,12 @@
     $activePeriod = $organization->activePeriod;
 @endphp
 
-<div style="max-width: 1200px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;">
     {{-- Tombol Kembali --}}
     <div style="margin-bottom: var(--space-4);">
         <a href="{{ route('dispora.organizations') }}" class="btn-back">
@@ -387,6 +392,8 @@
                     <p style="margin: 0; color: var(--color-ink-muted); font-size: 0.875rem;">Belum ada laporan tahunan tercatat.</p>
                 @endif
             </div>
+        </div>
+    </div>
         </div>
     </div>
 </div>

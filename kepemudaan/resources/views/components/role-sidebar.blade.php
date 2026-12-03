@@ -10,7 +10,7 @@
     $roleLabels = [
         'admin_dispora'       => 'Administrator Dispora',
         'verifikator_dispora' => 'Verifikator Dispora',
-        'operator_desa'       => 'Operator Desa',
+        'operator_desa'       => 'Operator Kelurahan/Desa',
         'operator_kecamatan'  => 'Operator Kecamatan',
         'admin_okp'           => 'Pengurus OKP',
         'pemuda'              => 'Pemuda Terdata',
@@ -31,7 +31,8 @@
     // Info Wilayah / Unit
     $scopeText = 'Kabupaten Muara Enim';
     if ($role === 'operator_desa') {
-        $scopeText = 'Desa ' . ($user->village?->name ?? '-');
+        $vPrefix = $user->village?->type === 'kelurahan' ? 'Kel. ' : 'Desa ';
+        $scopeText = $vPrefix . ($user->village?->name ?? '-');
     } elseif ($role === 'operator_kecamatan') {
         $scopeText = 'Kec. ' . ($user->district?->name ?? '-');
     } elseif ($role === 'admin_okp') {
@@ -68,7 +69,7 @@
         </div>
 
         @if($role === 'admin_dispora')
-            <a href="{{ route('dispora.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dispora.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.dashboard', 'dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Ringkasan Dispora</span>
             </a>
@@ -76,19 +77,19 @@
                 <x-icon name="clipboard-check" size="16" />
                 <span>Antrean Verifikasi</span>
             </a>
-            <a href="{{ route('dispora.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.youth') ? 'active' : '' }}">
+            <a href="{{ route('dispora.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.youth*') ? 'active' : '' }}">
                 <x-icon name="users" size="16" />
                 <span>Data Pemuda</span>
             </a>
-            <a href="{{ route('dispora.organizations') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.organizations') ? 'active' : '' }}">
+            <a href="{{ route('dispora.organizations') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.organizations*') ? 'active' : '' }}">
                 <x-icon name="landmark" size="16" />
                 <span>Organisasi (OKP)</span>
             </a>
-            <a href="{{ route('dispora.activities') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.activities') ? 'active' : '' }}">
+            <a href="{{ route('dispora.activities') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.activities*') ? 'active' : '' }}">
                 <x-icon name="calendar" size="16" />
-                <span>Kegiatan & Pelatihan</span>
+                <span>Kegiatan &amp; Pelatihan</span>
             </a>
-            <a href="{{ route('dispora.announcements') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.announcements') ? 'active' : '' }}">
+            <a href="{{ route('dispora.announcements') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.announcements*') ? 'active' : '' }}">
                 <x-icon name="megaphone" size="16" />
                 <span>Pengumuman</span>
             </a>
@@ -100,17 +101,17 @@
                 <x-icon name="alert-circle" size="16" />
                 <span>Pusat Bantuan Tiket</span>
             </a>
-            <a href="{{ route('dispora.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.reports') ? 'active' : '' }}">
+            <a href="{{ route('dispora.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.reports*') ? 'active' : '' }}">
                 <x-icon name="file-bar-chart" size="16" />
                 <span>Laporan Agregat</span>
             </a>
-            <a href="{{ route('dispora.audit') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.audit') ? 'active' : '' }}">
+            <a href="{{ route('dispora.audit') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.audit*') ? 'active' : '' }}">
                 <x-icon name="shield-check" size="16" />
                 <span>Audit Trail</span>
             </a>
 
         @elseif($role === 'verifikator_dispora')
-            <a href="{{ route('dispora.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard', 'verifikator.*', 'dispora.dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Dashboard Verifikator</span>
             </a>
@@ -118,15 +119,15 @@
                 <x-icon name="clipboard-check" size="16" />
                 <span>Antrean Verifikasi</span>
             </a>
-            <a href="{{ route('dispora.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.youth') ? 'active' : '' }}">
+            <a href="{{ route('dispora.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.youth*') ? 'active' : '' }}">
                 <x-icon name="users" size="16" />
                 <span>Data Pemuda</span>
             </a>
-            <a href="{{ route('dispora.organizations') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.organizations') ? 'active' : '' }}">
+            <a href="{{ route('dispora.organizations') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.organizations*') ? 'active' : '' }}">
                 <x-icon name="landmark" size="16" />
                 <span>Organisasi (OKP)</span>
             </a>
-            <a href="{{ route('dispora.activities') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.activities') ? 'active' : '' }}">
+            <a href="{{ route('dispora.activities') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.activities*') ? 'active' : '' }}">
                 <x-icon name="calendar" size="16" />
                 <span>Kegiatan Pemuda</span>
             </a>
@@ -136,7 +137,7 @@
             </a>
 
         @elseif($role === 'operator_desa' || $role === 'operator_kecamatan')
-            <a href="{{ route('dashboard.operator.index') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.index') ? 'active' : '' }}">
+            <a href="{{ route('dashboard.operator.index') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.index', 'dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Dashboard Wilayah</span>
             </a>
@@ -144,44 +145,44 @@
                 <x-icon name="clipboard-check" size="16" />
                 <span>Antrean Verifikasi</span>
             </a>
-            <a href="{{ route('dashboard.operator.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.youth') ? 'active' : '' }}">
+            <a href="{{ route('dashboard.operator.youth') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.youth*') ? 'active' : '' }}">
                 <x-icon name="users" size="16" />
                 <span>Data Pemuda Wilayah</span>
             </a>
-            <a href="{{ route('dashboard.operator.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.reports') ? 'active' : '' }}">
+            <a href="{{ route('dashboard.operator.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard.operator.reports*') ? 'active' : '' }}">
                 <x-icon name="file-bar-chart" size="16" />
                 <span>Laporan Wilayah</span>
             </a>
 
         @elseif($role === 'admin_okp')
-            <a href="{{ route('okp.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('okp.dashboard') ? 'active' : '' }}">
+            <a href="{{ route('okp.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('okp.dashboard', 'dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Dashboard Organisasi</span>
             </a>
-            <a href="{{ route('okp.profile') }}" class="sidebar-nav-item {{ request()->routeIs('okp.profile') ? 'active' : '' }}">
+            <a href="{{ route('okp.profile') }}" class="sidebar-nav-item {{ request()->routeIs('okp.profile*') ? 'active' : '' }}">
                 <x-icon name="file-text" size="16" />
                 <span>Profil Legalitas OKP</span>
             </a>
-            <a href="{{ route('okp.officers') }}" class="sidebar-nav-item {{ request()->routeIs('okp.officers') ? 'active' : '' }}">
+            <a href="{{ route('okp.officers') }}" class="sidebar-nav-item {{ request()->routeIs('okp.officers*') ? 'active' : '' }}">
                 <x-icon name="users" size="16" />
                 <span>Susunan Pengurus</span>
             </a>
-            <a href="{{ route('okp.members') }}" class="sidebar-nav-item {{ request()->routeIs('okp.members') ? 'active' : '' }}">
+            <a href="{{ route('okp.members') }}" class="sidebar-nav-item {{ request()->routeIs('okp.members*') ? 'active' : '' }}">
                 <x-icon name="user-check" size="16" />
                 <span>Daftar Anggota</span>
             </a>
-            <a href="{{ route('okp.activities') }}" class="sidebar-nav-item {{ request()->routeIs('okp.activities') ? 'active' : '' }}">
+            <a href="{{ route('okp.activities') }}" class="sidebar-nav-item {{ request()->routeIs('okp.activities*') ? 'active' : '' }}">
                 <x-icon name="calendar" size="16" />
                 <span>Kegiatan Organisasi</span>
             </a>
-            <a href="{{ route('okp.confirmation') }}" class="sidebar-nav-item {{ request()->routeIs('okp.confirmation') ? 'active' : '' }}">
+            <a href="{{ route('okp.confirmation') }}" class="sidebar-nav-item {{ request()->routeIs('okp.confirmation*') ? 'active' : '' }}">
                 <x-icon name="check-circle" size="16" />
                 <span>Konfirmasi Keaktifan</span>
             </a>
 
         @elseif($role === 'pemuda')
             @php
-                $youthRecord    = $user->youth;
+                $youthRecord    = $user->youth()->first();
                 $youthSubmitted = $youthRecord ? $youthRecord->hasCompletedInitialSubmission() : false;
                 $youthNeedsFix  = $youthRecord && in_array($youthRecord->submission_status, ['needs_revision', 'rejected'], true);
             @endphp
@@ -222,11 +223,11 @@
             </a>
 
         @elseif($role === 'pimpinan')
-            <a href="{{ route('pimpinan.summary') }}" class="sidebar-nav-item {{ request()->routeIs('pimpinan.summary') ? 'active' : '' }}">
+            <a href="{{ route('pimpinan.summary') }}" class="sidebar-nav-item {{ request()->routeIs('pimpinan.summary', 'dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Ringkasan Eksekutif</span>
             </a>
-            <a href="{{ route('dispora.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.reports') ? 'active' : '' }}">
+            <a href="{{ route('dispora.reports') }}" class="sidebar-nav-item {{ request()->routeIs('dispora.reports*') ? 'active' : '' }}">
                 <x-icon name="file-bar-chart" size="16" />
                 <span>Laporan Kabupaten</span>
             </a>

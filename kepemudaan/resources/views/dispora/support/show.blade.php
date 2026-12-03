@@ -3,7 +3,12 @@
 @section('title', 'Penanganan Tiket ' . $supportRequest->ticket_code . ' — Dispora Muara Enim')
 
 @section('content')
-<main id="konten-utama" style="max-width: 1100px; margin: var(--space-8) auto; padding: 0 var(--space-4);" x-data="ticketDetailApp()">
+<div style="max-width: 1280px; margin: var(--space-8) auto; padding: 0 var(--space-4);">
+    <div class="profile-layout">
+        <div>
+            <x-role-sidebar />
+        </div>
+        <div style="min-width: 0;" x-data="ticketDetailApp()">
     <div style="margin-bottom: var(--space-4);">
         <a href="{{ route('dispora.support.index') }}" class="btn-back">
             <x-icon name="arrow-left" size="14" />
@@ -350,7 +355,9 @@
             </template>
         </div>
     </div>
-</main>
+        </div>
+    </div>
+</div>
 
 <script>
 function ticketDetailApp() {
