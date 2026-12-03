@@ -320,8 +320,8 @@
     </div>
 
     {{-- Modal Reveal Contact --}}
-    <div x-show="showRevealModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: #fff;" @click.away="showRevealModal = false">
+    <div x-show="showRevealModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showRevealModal = false">
+        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showRevealModal = false">
             <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2) 0; color: var(--color-brand-900);">Buka Kontak Pemohon Asli</h3>
             <p style="font-size: var(--font-size-xs); color: var(--color-ink-muted); margin-bottom: var(--space-4);">
                 Demi privasi pemohon (AT-17, AT-20), pembukaan kontak asli tiket ini akan dicatat dalam log audit resmi.

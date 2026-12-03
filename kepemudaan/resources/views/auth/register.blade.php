@@ -288,8 +288,11 @@
          ================================================================ --}}
     <div x-show="showModal" 
          x-cloak 
+         x-transition.opacity
          class="modal-backdrop"
-         style="position: fixed; inset: 0; background: rgba(11, 37, 69, 0.75); z-index: 1000; backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem;"
+         style="background: rgba(11, 37, 69, 0.75); z-index: 1000; backdrop-filter: blur(4px);"
+         role="dialog"
+         aria-modal="true"
          @keydown.escape.window="closeModal()">
         
         <div class="modal" 

@@ -280,8 +280,8 @@
          ========================================================================= --}}
 
     {{-- 1. Modal Tambah Akun --}}
-    <div x-show="showCreateModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: var(--space-6); background: #fff;" @click.away="showCreateModal = false">
+    <div x-show="showCreateModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showCreateModal = false">
+        <div class="card" style="width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showCreateModal = false">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-3);">
                 <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0; color: var(--color-brand-900);">Tambah Pengguna Baru</h3>
                 <button type="button" @click="showCreateModal = false" style="background: none; border: none; cursor: pointer; color: var(--color-ink-muted);">
@@ -383,8 +383,8 @@
     </div>
 
     {{-- 2. Modal Lihat Kontak Asli (Reveal Contact — Diaudit) --}}
-    <div x-show="showRevealModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: #fff;" @click.away="showRevealModal = false">
+    <div x-show="showRevealModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showRevealModal = false">
+        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showRevealModal = false">
             <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2) 0; color: var(--color-brand-900);">Tampilkan Kontak Asli</h3>
             <p style="font-size: var(--font-size-xs); color: var(--color-ink-muted); margin-bottom: var(--space-4);">
                 Demi perlindungan data pribadi (AT-17), pembukaan kontak asli (email & nomor HP) wajib mencantumkan alasan operasional dan akan dicatat dalam log audit.
@@ -418,8 +418,8 @@
     </div>
 
     {{-- 3. Modal Reset Akses --}}
-    <div x-show="showResetModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 460px; padding: var(--space-6); background: #fff;" @click.away="showResetModal = false">
+    <div x-show="showResetModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showResetModal = false">
+        <div class="card" style="width: 100%; max-width: 460px; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showResetModal = false">
             <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2) 0; color: var(--color-brand-900);">Reset Akses Pengguna</h3>
             <p style="font-size: var(--font-size-xs); color: var(--color-ink-muted); margin-bottom: var(--space-4);">
                 Akan menerbitkan kata sandi sementara baru untuk akun <strong x-text="targetUsername"></strong>. Pengguna wajib mengganti kata sandi ini saat masuk pertama (FR-16, AT-17).
@@ -440,8 +440,8 @@
     </div>
 
     {{-- 4. Modal Suspend / Activate --}}
-    <div x-show="showToggleModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 460px; padding: var(--space-6); background: #fff;" @click.away="showToggleModal = false">
+    <div x-show="showToggleModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showToggleModal = false">
+        <div class="card" style="width: 100%; max-width: 460px; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showToggleModal = false">
             <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2) 0;" :style="toggleAction === 'suspend' ? 'color: #b91c1c;' : 'color: #15803d;'" x-text="toggleAction === 'suspend' ? 'Nonaktifkan Akun (Suspend)' : 'Aktifkan Kembali Akun'"></h3>
             <p style="font-size: var(--font-size-xs); color: var(--color-ink-muted); margin-bottom: var(--space-4);">
                 Konfirmasi perubahan status operasional akun <strong x-text="targetUsername"></strong>.
@@ -463,8 +463,8 @@
     </div>
 
     {{-- 5. Modal Hapus Akun Login (AT-18) --}}
-    <div x-show="showDeleteModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;" x-cloak>
-        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: #fff;" @click.away="showDeleteModal = false">
+    <div x-show="showDeleteModal" x-cloak x-transition.opacity class="modal-backdrop" style="z-index: 1000; backdrop-filter: blur(3px);" role="dialog" aria-modal="true" @keydown.escape.window="showDeleteModal = false">
+        <div class="card" style="width: 100%; max-width: 480px; padding: var(--space-6); background: var(--color-surface, #fff); box-shadow: 0 20px 50px rgba(11, 37, 69, 0.25);" @click.away="showDeleteModal = false">
             <h3 style="font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2) 0; color: #991b1b;">Hapus Akun Login Pengguna</h3>
             <div style="background: #fef2f2; border-left: 3px solid #dc2626; padding: var(--space-3); font-size: var(--font-size-xs); color: #991b1b; margin-bottom: var(--space-4);">
                 <strong>Aturan Proteksi Data (AT-18):</strong> Tindakan ini HANYA menghapus akun login sistem. Seluruh data profil pemuda, riwayat keanggotaan, atau data legalitas OKP tetap aman tersimpan di sistem.
