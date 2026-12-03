@@ -33,25 +33,49 @@ class SubmissionWorkflow
     /**
      * Ajukan pengajuan (dari draft menjadi pending stage pertama).
      */
-    public function submit(Submission $submission, User $submitter): Submission
+    public function submit(Submission $submission, User $submitter, ?string $note = null): Submission
     {
-        return DB::transaction(function () use ($submission, $submitter) {
+        return DB::transaction(function () use ($submission, $submitter, $note) {
             $firstStage = $this->getFirstStage($submission);
+            $isRevisionResubmit = $submission->status === 'needs_revision';
+            $isResubmission = $isRevisionResubmit || $submission->parent_submission_id !== null;
+            $nextVersion = $isRevisionResubmit
+                ? ((int) $submission->version + 1)
+                : max(1, (int) $submission->version);
+
+            $payload = is_array($submission->payload_summary) ? $submission->payload_summary : [];
+            $history = is_array($payload['submission_history'] ?? null) ? $payload['submission_history'] : [];
+            $history[] = [
+                'version'      => $nextVersion,
+                'submitted_at' => now()->toIso8601String(),
+                'note'         => $note ? trim($note) : ($isResubmission ? 'Pengajuan ulang setelah perbaikan data.' : 'Pengajuan awal formulir profil pemuda.'),
+                'is_resubmit'  => $isResubmission,
+            ];
+            $payload['submission_history'] = $history;
 
             $submission->update([
-                'status'       => $firstStage['status'],
-                'current_stage'=> $firstStage['stage'],
-                'submitted_by' => $submitter->id,
-                'submitted_at' => now(),
-                'is_active'    => true,
+                'status'          => $firstStage['status'],
+                'current_stage'   => $firstStage['stage'],
+                'submitted_by'    => $submitter->id,
+                'submitted_at'    => now(),
+                'is_active'       => true,
+                'version'         => $nextVersion,
+                'payload_summary' => $payload,
             ]);
 
-            // Sinkronkan status ke subject
-            $this->syncSubjectStatus($submission);
+            // Sinkronkan status ke subject dan bersihkan catatan revisi aktif saat masuk antrean lagi
+            $subject = $submission->subject;
+            if ($subject && method_exists($subject, 'update')) {
+                $subject->update([
+                    'submission_status' => $submission->status,
+                    'revision_reason'   => null,
+                ]);
+            }
 
             AuditLog::record('submit', $submitter->id, $submission->subject_type, $submission->subject_id, [
                 'submission_id' => $submission->id,
                 'to_stage'      => $firstStage['stage'],
+                'version'       => $submission->version,
             ]);
 
             return $submission->fresh();
@@ -197,15 +221,38 @@ class SubmissionWorkflow
     }
 
     /**
-     * Kirim ulang setelah revisi — mulai dari level AWAL (§8.1).
+     * Kirim ulang setelah revisi atau penolakan — mulai dari level AWAL (§8.1)
+     * sambil tetap mempertahankan seluruh riwayat pengajuan & catatan admin sebelumnya.
      */
-    public function resubmit(Submission $submission, User $submitter): Submission
+    public function resubmit(Submission $submission, User $submitter, ?string $note = null): Submission
     {
-        if ($submission->status !== 'needs_revision') {
-            throw new \DomainException('Hanya pengajuan dengan status "Perlu perbaikan" yang dapat dikirim ulang.');
+        if (!in_array($submission->status, ['needs_revision', 'rejected'])) {
+            throw new \DomainException('Hanya pengajuan dengan status "Dikembalikan" atau "Ditolak" yang dapat diajukan kembali.');
         }
 
-        return $this->submit($submission, $submitter);
+        // Jika pengajuan sebelumnya berstatus Ditolak, arsipkan pengajuan lama (is_active=false)
+        // lalu buat versi pengajuan baru yang tertaut lewat parent_submission_id agar riwayat lama tetap utuh.
+        if ($submission->status === 'rejected') {
+            return DB::transaction(function () use ($submission, $submitter, $note) {
+                $submission->update(['is_active' => false]);
+
+                $newSubmission = Submission::create([
+                    'subject_type'         => $submission->subject_type,
+                    'subject_id'           => $submission->subject_id,
+                    'submission_type'      => $submission->submission_type,
+                    'version'              => (int) $submission->version + 1,
+                    'payload_summary'      => $submission->payload_summary,
+                    'status'               => 'draft',
+                    'submitted_by'         => $submitter->id,
+                    'parent_submission_id' => $submission->id,
+                    'is_active'            => true,
+                ]);
+
+                return $this->submit($newSubmission, $submitter, $note);
+            });
+        }
+
+        return $this->submit($submission, $submitter, $note);
     }
 
     // -------------------------------------------------------------------------

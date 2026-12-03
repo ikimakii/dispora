@@ -59,27 +59,40 @@ class YouthProfileController extends Controller
             return redirect()->route('youth.profile.step', ['step' => 1]);
         }
 
-        $submission = Submission::where('subject_type', Youth::class)
+        $allSubmissions = Submission::where('subject_type', Youth::class)
             ->where('subject_id', $youth->id)
-            ->where('is_active', true)
             ->with(['verificationActions.actor'])
-            ->latest()
-            ->first();
+            ->latest('id')
+            ->get();
+
+        $submission = $allSubmissions->firstWhere('is_active', true) ?? $allSubmissions->first();
+
+        // Gabungkan seluruh riwayat verifikasi dari semua versi pengajuan secara kronologis
+        $timeline = $allSubmissions
+            ->flatMap(fn ($sub) => $sub->verificationActions)
+            ->sortBy('acted_at')
+            ->values();
 
         return view('youth.status', [
-            'youth'      => $youth,
-            'submission' => $submission,
-            'timeline'   => $submission?->verificationActions ?? collect(),
+            'youth'          => $youth,
+            'submission'     => $submission,
+            'allSubmissions' => $allSubmissions,
+            'timeline'       => $timeline,
         ]);
     }
 
     /**
-     * Tampilkan langkah wizard.
+     * Tampilkan langkah wizard pendaftaran awal (hanya diisi 1 kali sebelum pengajuan pertama).
      */
     public function step(int $step)
     {
         $user  = Auth::user();
         $youth = $user->youth;
+
+        if ($youth && $youth->hasCompletedInitialSubmission()) {
+            return redirect()->route('youth.dashboard')
+                ->with('info', 'Formulir Profil Pemuda hanya diisi satu kali. Gunakan menu Edit Profil, Edit Prestasi, Edit Organisasi & Kegiatan, atau tombol Perbaiki Pengajuan di Dashboard.');
+        }
 
         if ($step < 1 || $step > 6) {
             return redirect()->route('youth.profile.step', ['step' => 1]);
@@ -176,6 +189,11 @@ class YouthProfileController extends Controller
     {
         $user  = Auth::user();
         $youth = $user->youth;
+
+        if ($youth && $youth->hasCompletedInitialSubmission()) {
+            return redirect()->route('youth.dashboard')
+                ->with('info', 'Formulir Profil Pemuda awal sudah pernah diajukan. Silakan kelola data melalui halaman Edit atau Perbaiki Pengajuan.');
+        }
 
         switch ($step) {
             case 1:
@@ -788,28 +806,37 @@ class YouthProfileController extends Controller
         }
 
         return DB::transaction(function () use ($youth) {
-            // Buat atau reaktifkan submission
-            $submission = Submission::firstOrCreate(
-                [
+            // Gunakan pengajuan draft yang ada atau buat pengajuan versi 1
+            $submission = Submission::where('subject_type', Youth::class)
+                ->where('subject_id', $youth->id)
+                ->where('status', Submission::STATUS_DRAFT)
+                ->latest('id')
+                ->first();
+
+            if (!$submission) {
+                $submission = Submission::create([
                     'subject_type'    => Youth::class,
                     'subject_id'      => $youth->id,
                     'submission_type' => 'registration_youth',
-                    'is_active'       => false,
-                ],
-                [
                     'submitted_by'    => auth()->id(),
                     'payload_summary' => ['fields' => ['name', 'birth_date', 'gender', 'village', 'education']],
+                    'status'          => Submission::STATUS_DRAFT,
                     'version'         => 1,
-                ]
-            );
+                    'is_active'       => true,
+                ]);
+            }
 
-            $submission->update(['is_active' => true]);
-
-            // Jalankan state machine
+            // Jalankan state machine pengajuan awal
             $this->workflow->submit($submission, auth()->user());
 
-            return redirect()->route('youth.status')
-                ->with('success', 'Pengajuan berhasil dikirim. Tunggu pemeriksaan pihak Operator Kelurahan/Desa.');
+            // Catat tahun data & konfirmasi awal
+            $youth->update([
+                'data_year'         => now()->year,
+                'last_confirmed_at' => now(),
+            ]);
+
+            return redirect()->route('youth.dashboard')
+                ->with('success', 'Formulir Profil Pemuda berhasil diajukan! Pengajuan Anda kini menunggu pemeriksaan pihak Operator Kelurahan/Desa.');
         });
     }
 

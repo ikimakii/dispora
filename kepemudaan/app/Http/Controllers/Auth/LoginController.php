@@ -89,12 +89,21 @@ class LoginController extends Controller
 
     private function getHomeForUser(User $user): string
     {
+        if ($user->user_type === 'pemuda') {
+            $youth = $user->youth;
+            // Jika belum pernah mengajukan formulir awal -> arahkan ke Formulir Profil Pemuda (1x saja)
+            if (!$youth || !$youth->hasCompletedInitialSubmission()) {
+                return route('youth.profile.step', ['step' => 1]);
+            }
+            // Jika sudah pernah mengajukan -> selalu ke Dashboard Pemuda
+            return route('youth.dashboard');
+        }
+
         return match ($user->user_type) {
             'admin_dispora', 'verifikator_dispora' => route('dashboard.dispora'),
             'pimpinan'        => route('dashboard.dispora'),
             'operator_desa', 'operator_kecamatan' => route('dashboard.operator'),
             'admin_okp'       => route('okp.dashboard'),
-            'pemuda'          => route('youth.status'),
             default           => route('home'),
         };
     }

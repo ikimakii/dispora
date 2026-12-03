@@ -180,25 +180,45 @@
             </a>
 
         @elseif($role === 'pemuda')
-            <a href="{{ route('dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            @php
+                $youthRecord    = $user->youth;
+                $youthSubmitted = $youthRecord ? $youthRecord->hasCompletedInitialSubmission() : false;
+                $youthNeedsFix  = $youthRecord && in_array($youthRecord->submission_status, ['needs_revision', 'rejected'], true);
+            @endphp
+            <a href="{{ route('dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('dashboard', 'youth.dashboard') ? 'active' : '' }}">
                 <x-icon name="layout-dashboard" size="16" />
                 <span>Dashboard Saya</span>
             </a>
-            <a href="{{ route('youth.profile.step', 1) }}" class="sidebar-nav-item {{ request()->routeIs('youth.profile.*') ? 'active' : '' }}">
-                <x-icon name="file-text" size="16" />
-                <span>Isi / Ubah Profil Pemuda</span>
-            </a>
-            <a href="{{ route('youth.profile.step', 4) }}" class="sidebar-nav-item {{ request()->is('pemuda/profil/4') ? 'active' : '' }}">
-                <x-icon name="trophy" size="16" />
-                <span>Prestasi Pemuda</span>
-            </a>
-            <a href="{{ route('youth.profile.step', 5) }}" class="sidebar-nav-item {{ request()->is('pemuda/profil/5') ? 'active' : '' }}">
-                <x-icon name="landmark" size="16" />
-                <span>Organisasi &amp; Kegiatan</span>
-            </a>
+
+            @if(!$youthSubmitted)
+                <a href="{{ route('youth.profile.step', 1) }}" class="sidebar-nav-item {{ request()->routeIs('youth.profile.*') ? 'active' : '' }}">
+                    <x-icon name="file-text" size="16" />
+                    <span>Isi Formulir Profil Awal</span>
+                </a>
+            @else
+                @if($youthNeedsFix)
+                    <a href="{{ route('youth.manage.revision') }}" class="sidebar-nav-item {{ request()->routeIs('youth.manage.revision*') ? 'active' : '' }}" style="color:#b45309;font-weight:700;">
+                        <x-icon name="alert-triangle" size="16" />
+                        <span>Perbaiki Pengajuan</span>
+                    </a>
+                @endif
+                <a href="{{ route('youth.manage.profile') }}" class="sidebar-nav-item {{ request()->routeIs('youth.manage.profile*') ? 'active' : '' }}">
+                    <x-icon name="user" size="16" />
+                    <span>Edit Profil</span>
+                </a>
+                <a href="{{ route('youth.manage.achievements') }}" class="sidebar-nav-item {{ request()->routeIs('youth.manage.achievements*') ? 'active' : '' }}">
+                    <x-icon name="trophy" size="16" />
+                    <span>Edit Prestasi</span>
+                </a>
+                <a href="{{ route('youth.manage.org_activities') }}" class="sidebar-nav-item {{ request()->routeIs('youth.manage.org_activities*', 'youth.manage.memberships*', 'youth.manage.participations*') ? 'active' : '' }}">
+                    <x-icon name="landmark" size="16" />
+                    <span>Edit Organisasi &amp; Kegiatan</span>
+                </a>
+            @endif
+
             <a href="{{ route('youth.status') }}" class="sidebar-nav-item {{ request()->routeIs('youth.status') ? 'active' : '' }}">
                 <x-icon name="clock" size="16" />
-                <span>Status Verifikasi</span>
+                <span>Status &amp; Riwayat Pengajuan</span>
             </a>
 
         @elseif($role === 'pimpinan')

@@ -746,3 +746,27 @@ Menambahkan filter dinamis **Kelurahan / Desa** (otomatis menyesuaikan Kecamatan
   - Seluruh penyimpanan permanen ke database dipusatkan di **Langkah 6: Review & Kirim** ([step6.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/wizard/step6.blade.php)) melalui tombol **Simpan Data (Draft)** dan **Simpan & Kirim Pengajuan**.
 - **Dialog Konfirmasi Kustom Global (`#portal-confirm-modal`)**:
   - Ditambahkan pada [layouts/app.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/layouts/app.blade.php) untuk mencegat seluruh form mutasi data (`POST`, `PUT`, `PATCH`, `DELETE` — simpan, tambah, edit, hapus, reset akses, verifikasi, keluar) dengan dialog konfirmasi modern berbasis tema warna (`primary`, `warning`, `danger`), tetap menghormati validasi HTML5 serta `name`/`value` tombol submit, dan menggantikan seluruh `window.confirm()` bawaan browser.
+
+
+---
+
+## 24. Siklus Pengajuan Profil Pemuda Satu Kali, Halaman Edit Terpisah per Kategori, Perbaiki Pengajuan, & Perbaikan Kelengkapan Profil 100%
+
+- **Formulir Profil Pemuda Hanya Diisi Satu Kali**:
+  - Menambahkan `Youth::hasCompletedInitialSubmission()` dan relasi `Youth::submissions()` pada [Youth.php](file:///c:/codingan/dispora/kepemudaan/app/Models/Youth.php).
+  - [YouthProfileController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/Youth/YouthProfileController.php) mengunci akses `GET/POST /pemuda/profil/{step}` setelah pengajuan pertama selesai dan mengalihkan pemuda ke Dashboard (`/pemuda/dashboard`).
+  - [LoginController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/Auth/LoginController.php) (`getHomeForUser`) hanya mengarahkan ke wizard awal jika pemuda belum pernah mengajukan; setelah pengajuan pertama, login kembali selalu diarahkan langsung ke Dashboard.
+- **Halaman Edit Data Terpisah per Kategori (1 Profil Utama per Akun)**:
+  - Controller khusus [YouthManageController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/Youth/YouthManageController.php) dan rute terstruktur pada [routes/web.php](file:///c:/codingan/dispora/kepemudaan/routes/web.php):
+    - **Edit Profil** (`/pemuda/edit/profil` — [youth/manage/profile.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/manage/profile.blade.php)): ubah identitas, kontak, wilayah KTP/domisili, dokumen, pendidikan, dan minat pada baris `Youth` yang sama tanpa duplikasi.
+    - **Edit Prestasi** (`/pemuda/edit/prestasi` — [youth/manage/achievements.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/manage/achievements.blade.php)): tambah, ubah, dan hapus prestasi secara mandiri.
+    - **Edit Organisasi & Kegiatan** (`/pemuda/edit/organisasi-kegiatan` — [youth/manage/org-activities.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/manage/org-activities.blade.php)): tambah, ubah, dan hapus organisasi (searchable dropdown Dispora + input manual) serta kegiatan.
+- **Mekanisme Perbaiki Pengajuan (Dikembalikan & Ditolak) dengan Riwayat Utuh**:
+  - Halaman khusus `/pemuda/perbaiki-pengajuan` ([youth/manage/revision.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/manage/revision.blade.php)) menampilkan catatan/alasan admin dengan data lama tetap utuh terisi (*pre-filled*) untuk diperbaiki dan diajukan kembali.
+  - [SubmissionWorkflow.php](file:///c:/codingan/dispora/kepemudaan/app/Services/SubmissionWorkflow.php) mencatat `submission_history` di `payload_summary`, menaikkan `version` saat revisi, dan saat `rejected` mengarsipkan `Submission` lama (`is_active = false`) lalu membuat versi baru tertaut `parent_submission_id` sehingga seluruh riwayat pengajuan & aksi verifikasi tetap tersimpan.
+  - [VerificationController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/VerificationController.php) dan [verification/show.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/verification/show.blade.php) menampilkan kartu **Riwayat Pengajuan Sebelumnya** agar admin/verifikator dapat melihat riwayat versi dan catatan terdahulu.
+- **5 Status Pengajuan Jelas, Sidebar Dinamis, & Persentase Kelengkapan Profil Aktual (100%)**:
+  - Menambahkan `Youth::calculateProfileCompleteness()` yang menghitung 7 komponen wajib aktual di database (`name`, `encrypted_nik`, `birth_date`, `gender`, `identity_village_id`, `education_level_id`, dan dokumen identitas) sehingga profil lengkap selalu tampil **100%** secara konsisten pada seluruh status (`Menunggu Verifikasi`, `Dikembalikan`, `Ditolak`, maupun `Disetujui`).
+  - Memperbarui [DashboardAggregatorService.php](file:///c:/codingan/dispora/kepemudaan/app/Services/DashboardAggregatorService.php), [DashboardController.php](file:///c:/codingan/dispora/kepemudaan/app/Http/Controllers/DashboardController.php), [youth/dashboard.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/dashboard.blade.php), [youth/status.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/youth/status.blade.php), dan [role-sidebar.blade.php](file:///c:/codingan/dispora/kepemudaan/resources/views/components/role-sidebar.blade.php).
+- **Verifikasi Pengujian Otomatis**:
+  - Menambahkan [YouthLifecycleManagementTest.php](file:///c:/codingan/dispora/kepemudaan/tests/Feature/YouthLifecycleManagementTest.php) (4/4 test, 87 assertions lulus) serta memastikan `SubmissionWorkflowTest`, `UpgradeSections1234Test`, `PrdV2FeaturesTest`, dan `RouteAccessibilityTest` seluruhnya lulus tanpa regresi.

@@ -43,11 +43,14 @@
         <div>
             <div class="card" style="margin-bottom:var(--space-6);">
                 <div class="card-header">
-                    <h2 class="text-h3">Data Pemuda</h2>
+                    <div style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;">
+                        <h2 class="text-h3" style="margin:0;">Data Pemuda</h2>
+                        <span class="badge badge-neutral" style="font-size:0.75rem;">Versi #{{ $submission->version ?? 1 }}</span>
+                    </div>
                     @php
                         $statusMap = [
-                            'pending_desa'      => ['label' => 'Menunggu pemeriksaan desa', 'class' => 'badge-info'],
-                            'pending_kecamatan' => ['label' => 'Menunggu pemeriksaan kecamatan', 'class' => 'badge-info'],
+                            'pending_desa'      => ['label' => 'Menunggu pemeriksaan Operator Kelurahan/Desa', 'class' => 'badge-info'],
+                            'pending_kecamatan' => ['label' => 'Menunggu pemeriksaan Operator Kecamatan', 'class' => 'badge-info'],
                             'pending_dispora'   => ['label' => 'Menunggu pemeriksaan Dispora', 'class' => 'badge-info'],
                         ];
                         $statusInfo = $statusMap[$submission->status] ?? ['label' => $submission->status, 'class' => 'badge-neutral'];
@@ -152,13 +155,19 @@
                                         <p style="font-weight:600;color:var(--color-ink);font-size:.9375rem;">
                                             {{ match($action->action) {
                                                 'approve' => 'Disetujui',
-                                                'return_revision' => 'Dikembalikan untuk perbaikan',
+                                                'return', 'return_revision' => 'Dikembalikan untuk perbaikan',
                                                 'reject' => 'Ditolak',
                                                 'submit' => 'Dikirim pemohon',
                                                 default => $action->action,
                                             } }}
                                             <span style="font-weight:400;color:var(--color-ink-muted);">
-                                                — {{ $action->stage }} — {{ $action->created_at->translatedFormat('j M Y, H.i') }} WIB
+                                                — {{ match($action->stage) {
+                                                    'desa'      => 'Operator Kelurahan/Desa',
+                                                    'kecamatan' => 'Operator Kecamatan',
+                                                    'dispora'   => 'Verifikator Dispora',
+                                                    'pemohon'   => 'Pemohon',
+                                                    default     => $action->stage,
+                                                } }} — {{ $action->created_at->translatedFormat('j M Y, H.i') }} WIB
                                             </span>
                                         </p>
                                         @if($action->reason)
@@ -173,6 +182,62 @@
                     @endif
                 </div>
             </div>
+
+            {{-- Riwayat Pengajuan Sebelumnya (arsip versi lama / pengajuan ulang) --}}
+            @if(isset($previousSubmissions) && $previousSubmissions->count() > 0)
+                <div class="card" style="margin-top:var(--space-6);">
+                    <div class="card-header">
+                        <h2 class="text-h3" style="margin:0;">Riwayat Pengajuan Sebelumnya ({{ $previousSubmissions->count() }})</h2>
+                    </div>
+                    <div class="card-body" style="display:flex;flex-direction:column;gap:var(--space-4);">
+                        @foreach($previousSubmissions as $prev)
+                            <div style="border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-4);background:var(--color-surface-muted);">
+                                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+                                    <div style="font-weight:600;color:var(--color-ink);">
+                                        Pengajuan #{{ $prev->id }} (Versi #{{ $prev->version ?? 1 }})
+                                    </div>
+                                    <span class="badge {{ $prev->status === 'rejected' ? 'badge-danger' : ($prev->status === 'approved' ? 'badge-success' : 'badge-neutral') }}">
+                                        {{ match($prev->status) {
+                                            'rejected' => 'Ditolak (Arsip)',
+                                            'approved' => 'Disetujui',
+                                            'needs_revision' => 'Dikembalikan',
+                                            default => $prev->status,
+                                        } }}
+                                    </span>
+                                </div>
+                                <p class="text-caption" style="color:var(--color-ink-muted);margin:0 0 0.5rem;">
+                                    Diajukan: {{ $prev->submitted_at?->translatedFormat('j M Y, H.i') ?? $prev->created_at?->translatedFormat('j M Y, H.i') }} WIB
+                                </p>
+                                @if($prev->verificationActions->count() > 0)
+                                    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
+                                        @foreach($prev->verificationActions as $pAct)
+                                            <li style="font-size:0.85rem;color:var(--color-ink);">
+                                                <strong>{{ match($pAct->action) {
+                                                    'approve' => 'Disetujui',
+                                                    'return', 'return_revision' => 'Dikembalikan',
+                                                    'reject' => 'Ditolak',
+                                                    'submit' => 'Dikirim',
+                                                    default => $pAct->action,
+                                                } }}</strong>
+                                                ({{ match($pAct->stage) {
+                                                    'desa' => 'Operator Kelurahan/Desa',
+                                                    'kecamatan' => 'Operator Kecamatan',
+                                                    'dispora' => 'Verifikator Dispora',
+                                                    'pemohon' => 'Pemohon',
+                                                    default => $pAct->stage,
+                                                } }} · {{ $pAct->created_at->translatedFormat('j M Y, H.i') }})
+                                                @if($pAct->reason)
+                                                    — <span style="color:var(--color-ink-muted);">{{ $pAct->reason }}</span>
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -281,8 +346,7 @@
             @csrf
             <div class="modal-body">
                 <p class="text-body" style="color:var(--color-ink-muted);margin-bottom:var(--space-4);">
-                    <strong>Penolakan bersifat final.</strong> Pengajuan tidak dapat diajukan ulang setelah ditolak tanpa prosedur khusus.
-                    Pastikan alasan penolakan jelas dan terperinci.
+                    <strong>Pengajuan versi ini akan ditandai Ditolak</strong> dan tersimpan dalam riwayat. Pemohon akan menerima pemberitahuan disertai alasan penolakan Anda dan dapat memperbaiki data untuk mengajukan versi baru.
                 </p>
                 <div class="form-group">
                     <label for="reason-tolak" class="form-label">

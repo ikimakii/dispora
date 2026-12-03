@@ -90,10 +90,23 @@ class VerificationController extends Controller
             abort(403, 'Anda tidak memiliki akses ke data pemuda ini.');
         }
 
+        if ($subject instanceof Youth) {
+            $subject->load(['identityVillage.district', 'domicileVillage.district', 'educationLevel']);
+        }
+
+        // Ambil riwayat pengajuan sebelumnya (termasuk versi ditolak/diarsipkan) agar admin melihat riwayat lengkap
+        $previousSubmissions = Submission::where('subject_type', $submission->subject_type)
+            ->where('subject_id', $submission->subject_id)
+            ->where('id', '!=', $submission->id)
+            ->with(['verificationActions.actor', 'submitter'])
+            ->latest('id')
+            ->get();
+
         return view('verification.show', [
-            'submission' => $submission->load(['verificationActions.actor', 'submitter']),
-            'subject'    => $subject,
-            'canApprove' => $this->scopeResolver->canVerifyAtStage($user, $submission->current_stage, $submission->submitted_by),
+            'submission'          => $submission->load(['verificationActions.actor', 'submitter']),
+            'subject'             => $subject,
+            'previousSubmissions' => $previousSubmissions,
+            'canApprove'          => $this->scopeResolver->canVerifyAtStage($user, $submission->current_stage, $submission->submitted_by),
         ]);
     }
 

@@ -71,12 +71,15 @@ class DashboardController extends Controller
     public function youthDashboard(): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
         $user = auth()->user();
-        $youth = $user?->youth;
+        $youth = $user?->youth()->first();
         if (!$youth) {
             return redirect()->route('youth.profile.step', 1);
         }
+        $youth->load(['identityVillage.district', 'educationLevel']);
+
         return view('youth.dashboard', [
-            'data' => $this->aggregator->getYouthDashboardData($youth),
+            'youth' => $youth,
+            'data'  => $this->aggregator->getYouthDashboardData($youth),
         ]);
     }
 

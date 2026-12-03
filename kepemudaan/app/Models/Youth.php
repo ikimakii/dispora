@@ -173,6 +173,11 @@ class Youth extends Model
         return $this->hasMany(YouthBusiness::class, 'youth_id');
     }
 
+    public function submissions(): MorphMany
+    {
+        return $this->morphMany(Submission::class, 'subject');
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -264,5 +269,63 @@ class Youth extends Model
     {
         $year = $year ?? now()->year;
         return $this->data_year !== $year && (!$this->last_confirmed_at || $this->last_confirmed_at->year < $year);
+    }
+
+    /**
+     * Apakah pemuda sudah pernah mengajukan Formulir Profil Pemuda awal.
+     * Setelah diajukan pertama kali, pemuda tidak diarahkan kembali ke wizard awal
+     * melainkan mengelola data melalui Dashboard dan halaman Edit per kategori.
+     */
+    public function hasCompletedInitialSubmission(): bool
+    {
+        if ($this->submission_status && $this->submission_status !== 'draft') {
+            return true;
+        }
+
+        return $this->submissions()
+            ->where('status', '!=', Submission::STATUS_DRAFT)
+            ->exists();
+    }
+
+    /**
+     * Hitung persentase kelengkapan profil secara aktual dari kolom wajib di database.
+     * Status verifikasi (pending / dikembalikan / ditolak / disetujui) TIDAK mengurangi persentase.
+     *
+     * @return array{percentage: int, filled: int, total: int, missing: array<int, string>}
+     */
+    public function calculateProfileCompleteness(): array
+    {
+        $checks = [
+            'Nama lengkap'                                    => !empty($this->name),
+            'NIK 16 digit'                                    => !empty($this->encrypted_nik),
+            'Tanggal lahir'                                   => !empty($this->birth_date),
+            'Jenis kelamin'                                   => !empty($this->gender),
+            'Kecamatan & Kelurahan/Desa KTP'                  => !empty($this->identity_village_id),
+            'Pendidikan terakhir'                             => !empty($this->education_level_id),
+            'Bukti identitas (KTP/KK/KIA/Kartu Pelajar)'      => $this->documents()
+                ->whereIn('document_type', ['ktp', 'kk', 'kia', 'kartu_pelajar'])
+                ->exists(),
+        ];
+
+        $total   = count($checks);
+        $filled  = 0;
+        $missing = [];
+
+        foreach ($checks as $label => $ok) {
+            if ($ok) {
+                $filled++;
+            } else {
+                $missing[] = $label;
+            }
+        }
+
+        $percentage = $total > 0 ? (int) round(($filled / $total) * 100) : 0;
+
+        return [
+            'percentage' => $percentage,
+            'filled'     => $filled,
+            'total'      => $total,
+            'missing'    => $missing,
+        ];
     }
 }

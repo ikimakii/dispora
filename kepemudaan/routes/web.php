@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Youth\YouthProfileController;
+use App\Http\Controllers\Youth\YouthManageController;
 use App\Http\Controllers\Youth\YouthCardController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\NikCheckController;
@@ -148,6 +149,30 @@ Route::middleware('auth')->prefix('pemuda')->name('youth.')->group(function () {
 
     Route::post('/kegiatan', [YouthProfileController::class, 'storeParticipation'])->name('participation.store');
     Route::delete('/kegiatan/{participation}', [YouthProfileController::class, 'destroyParticipation'])->name('participation.destroy');
+
+    // Pengelolaan Data Terpisah Pasca Pengajuan Awal (Edit Profil, Edit Prestasi, Edit Organisasi & Kegiatan, Perbaiki Pengajuan)
+    Route::prefix('edit')->name('manage.')->group(function () {
+        Route::get('/profil', [YouthManageController::class, 'editProfile'])->name('profile');
+        Route::put('/profil', [YouthManageController::class, 'updateProfile'])->name('profile.update');
+
+        Route::get('/prestasi', [YouthManageController::class, 'editAchievements'])->name('achievements');
+        Route::post('/prestasi', [YouthManageController::class, 'storeAchievement'])->name('achievements.store');
+        Route::put('/prestasi/{achievement}', [YouthManageController::class, 'updateAchievement'])->name('achievements.update');
+        Route::delete('/prestasi/{achievement}', [YouthManageController::class, 'destroyAchievement'])->name('achievements.destroy');
+
+        Route::get('/organisasi-kegiatan', [YouthManageController::class, 'editOrgActivities'])->name('org_activities');
+        Route::post('/organisasi', [YouthManageController::class, 'storeMembership'])->name('memberships.store');
+        Route::put('/organisasi/{membership}', [YouthManageController::class, 'updateMembership'])->name('memberships.update');
+        Route::delete('/organisasi/{membership}', [YouthManageController::class, 'destroyMembership'])->name('memberships.destroy');
+
+        Route::post('/kegiatan', [YouthManageController::class, 'storeParticipation'])->name('participations.store');
+        Route::put('/kegiatan/{participation}', [YouthManageController::class, 'updateParticipation'])->name('participations.update');
+        Route::delete('/kegiatan/{participation}', [YouthManageController::class, 'destroyParticipation'])->name('participations.destroy');
+    });
+
+    // Perbaikan & Pengajuan Ulang ketika status Dikembalikan / Ditolak
+    Route::get('/perbaiki-pengajuan', [YouthManageController::class, 'showRevision'])->name('manage.revision');
+    Route::post('/perbaiki-pengajuan', [YouthManageController::class, 'resubmit'])->name('manage.revision.resubmit');
 });
 
 // ========================================================================

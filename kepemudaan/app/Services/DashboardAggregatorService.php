@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Organization;
+use App\Models\Submission;
 use App\Models\User;
 use App\Models\Youth;
 use App\Models\YouthAchievement;
@@ -199,41 +200,102 @@ class DashboardAggregatorService
             return [];
         }
 
-        $fields = [
-            'nik', 'name', 'gender', 'birth_date', 'birth_place',
-            'phone', 'religion', 'education_level', 'marital_status',
-            'employment_status', 'identity_village_id',
-        ];
-        $filled = 0;
-        foreach ($fields as $field) {
-            if (!empty($youth->{$field})) {
-                $filled++;
+        // Hitung persentase kelengkapan aktual dari kolom wajib di database (tidak terpengaruh status verifikasi)
+        $completeness        = $youth->calculateProfileCompleteness();
+        $profileCompleteness = $completeness['percentage'];
+        $hasSubmitted        = $youth->hasCompletedInitialSubmission();
+
+        // Ambil seluruh riwayat pengajuan (termasuk versi lama / ditolak yang diarsipkan)
+        $allSubmissions = Submission::where('subject_type', Youth::class)
+            ->where('subject_id', $youth->id)
+            ->with(['verificationActions.actor'])
+            ->latest('id')
+            ->get();
+
+        $latestSubmission = $allSubmissions->first();
+
+        // Catatan / alasan perbaikan atau penolakan terbaru
+        $latestFeedbackReason = $youth->revision_reason;
+        if (empty($latestFeedbackReason)) {
+            $feedbackAction = $allSubmissions
+                ->flatMap(fn ($s) => $s->verificationActions)
+                ->whereIn('action', ['return', 'return_revision', 'reject'])
+                ->sortByDesc('id')
+                ->first();
+            $latestFeedbackReason = $feedbackAction?->reason;
+        }
+
+        // Timeline aktual dari seluruh pengajuan & aksi verifikasi
+        $events = [];
+        if ($youth->created_at) {
+            $events[] = [
+                'ts'     => $youth->created_at->timestamp,
+                'label'  => 'Pendaftaran Akun & Inisialisasi Profil',
+                'date'   => $youth->created_at->translatedFormat('d M Y, H:i') . ' WIB',
+                'reason' => null,
+                'action' => 'init',
+            ];
+        }
+
+        foreach ($allSubmissions->sortBy('id') as $sub) {
+            $historyEntries = is_array($sub->payload_summary['submission_history'] ?? null)
+                ? $sub->payload_summary['submission_history']
+                : [];
+
+            if (!empty($historyEntries)) {
+                foreach ($historyEntries as $h) {
+                    $tsCarbon = !empty($h['submitted_at']) ? \Carbon\Carbon::parse($h['submitted_at']) : $sub->submitted_at;
+                    $events[] = [
+                        'ts'     => $tsCarbon?->timestamp ?? ($sub->created_at?->timestamp ?? 0),
+                        'label'  => !empty($h['is_resubmit'])
+                            ? 'Pengajuan Ulang Dikirim (Versi #' . ($h['version'] ?? $sub->version ?? 1) . ')'
+                            : 'Pengajuan Awal Dikirim (Versi #' . ($h['version'] ?? $sub->version ?? 1) . ')',
+                        'date'   => $tsCarbon ? $tsCarbon->translatedFormat('d M Y, H:i') . ' WIB' : '',
+                        'reason' => $h['note'] ?? null,
+                        'action' => 'submit',
+                    ];
+                }
+            } elseif ($sub->submitted_at) {
+                $events[] = [
+                    'ts'     => $sub->submitted_at->timestamp,
+                    'label'  => 'Pengajuan Dikirim (Versi #' . ($sub->version ?? 1) . ')',
+                    'date'   => $sub->submitted_at->translatedFormat('d M Y, H:i') . ' WIB',
+                    'reason' => null,
+                    'action' => 'submit',
+                ];
+            }
+
+            foreach ($sub->verificationActions->sortBy('id') as $act) {
+                $stageLabel = match ($act->stage) {
+                    'desa'      => 'Operator Kelurahan/Desa',
+                    'kecamatan' => 'Operator Kecamatan',
+                    'dispora'   => 'Verifikator Dispora',
+                    'okp'       => 'Pengurus OKP',
+                    default     => ucfirst((string) $act->stage),
+                };
+                $actionTitle = match ($act->action) {
+                    'approve'                   => 'Disetujui oleh ' . $stageLabel,
+                    'return', 'return_revision' => 'Dikembalikan untuk Perbaikan oleh ' . $stageLabel,
+                    'reject'                    => 'Ditolak oleh ' . $stageLabel,
+                    default                     => ucfirst((string) $act->action) . ' (' . $stageLabel . ')',
+                };
+                $events[] = [
+                    'ts'     => $act->acted_at?->timestamp ?? ($act->created_at?->timestamp ?? 0),
+                    'label'  => $actionTitle,
+                    'date'   => ($act->acted_at ?? $act->created_at)?->translatedFormat('d M Y, H:i') . ' WIB',
+                    'reason' => $act->reason,
+                    'action' => $act->action === 'return' ? 'return_revision' : $act->action,
+                ];
             }
         }
-        $profileCompleteness = count($fields) > 0 ? (int) round(($filled / count($fields)) * 100) : 0;
 
-        // Timeline ringkas tahapan pengajuan
-        $timeline = [];
-        if ($youth->created_at) {
-            $timeline[] = [
-                'label' => 'Pendaftaran / Pembuatan Akun',
-                'date'  => $youth->created_at->translatedFormat('d M Y, H:i'),
-            ];
-        }
-        if ($youth->submitted_at) {
-            $timeline[] = [
-                'label' => 'Pengajuan Berkas Verifikasi',
-                'date'  => $youth->submitted_at->translatedFormat('d M Y, H:i'),
-            ];
-        }
-        if ($youth->verified_at) {
-            $statusTitle = $youth->submission_status === 'approved' ? 'Pengajuan Disetujui' : 'Pengajuan Diverifikasi';
-            $timeline[] = [
-                'label'  => $statusTitle,
-                'date'   => $youth->verified_at->translatedFormat('d M Y, H:i'),
-                'reason' => $youth->rejection_reason,
-            ];
-        }
+        usort($events, fn ($a, $b) => $a['ts'] <=> $b['ts']);
+        $timeline = array_map(fn ($e) => [
+            'label'  => $e['label'],
+            'date'   => $e['date'],
+            'reason' => $e['reason'],
+            'action' => $e['action'],
+        ], $events);
 
         // Partisipasi kegiatan
         $activities = $youth->participations()
@@ -260,20 +322,27 @@ class DashboardAggregatorService
             ->toArray();
 
         return [
-            'submission_status'    => $youth->submission_status,
-            'age_status'           => $youth->age_status,
-            'is_age_eligible'      => $youth->isAgeEligibleOn(),
-            'data_year'            => $youth->data_year,
-            'needs_update'         => $youth->needsUpdate(),
-            'last_confirmed_at'    => $youth->last_confirmed_at?->toDateString(),
-            'membership_count'     => $youth->memberships()->count(),
-            'participation_count'  => $youth->participations()->count(),
-            'achievement_count'    => $youth->achievements()->count(),
-            'achievements'         => $youth->achievements()->latest('year')->get(),
-            'profile_completeness' => $profileCompleteness,
-            'timeline'             => $timeline,
-            'activities'           => $activities,
-            'memberships'          => $memberships,
+            'submission_status'            => $youth->submission_status,
+            'has_submitted'                => $hasSubmitted,
+            'can_resubmit'                 => in_array($youth->submission_status, ['needs_revision', 'rejected'], true),
+            'revision_reason'              => $latestFeedbackReason,
+            'submission_version'           => $latestSubmission?->version ?? 0,
+            'submission_history_count'     => $allSubmissions->count(),
+            'latest_submission_updated_at' => $latestSubmission?->updated_at?->translatedFormat('j M Y, H.i'),
+            'age_status'                   => $youth->age_status,
+            'is_age_eligible'              => $youth->isAgeEligibleOn(),
+            'data_year'                    => $youth->data_year,
+            'needs_update'                 => $youth->needsUpdate(),
+            'last_confirmed_at'            => $youth->last_confirmed_at?->toDateString(),
+            'membership_count'             => $youth->memberships()->count(),
+            'participation_count'          => $youth->participations()->count(),
+            'achievement_count'            => $youth->achievements()->count(),
+            'achievements'                 => $youth->achievements()->latest('year')->get(),
+            'profile_completeness'         => $profileCompleteness,
+            'completeness_detail'          => $completeness,
+            'timeline'                     => $timeline,
+            'activities'                   => $activities,
+            'memberships'                  => $memberships,
         ];
     }
 
