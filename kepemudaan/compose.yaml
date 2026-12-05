@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8087:8000"
+    environment:
+      APP_NAME: Portal Kepemudaan Muara Enim
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8087
+      APP_LOCALE: id
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /app/storage/database.sqlite
+      SESSION_SECURE_COOKIE: "false"
+      MAIL_MAILER: log
+    volumes:
+      - kepemudaan-data:/app/storage
+
+volumes:
+  kepemudaan-data:
